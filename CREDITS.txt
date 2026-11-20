@@ -1,0 +1,122 @@
+SEAL OF APPROVAL - CREDITS
+=========================
+All photos and videos come from Wikimedia Commons (https://commons.wikimedia.org) and are
+freely licensed. Photos were resized to 1000px wide; videos were trimmed and re-encoded.
+CC licenses: BY = credit the author; BY-SA = credit + share-alike. Public domain = no restrictions.
+License texts: https://creativecommons.org/licenses/
+
+NEIL THE SEAL
+-------------
+The rare "You found NEIL THE SEAL!" screen shows a cartoon drawing, NOT a real photo. No freely
+licensed photo of Neil (the southern elephant seal in Tasmania) exists on Wikimedia Commons, Wikipedia
+or Wikidata; the news photos are copyrighted (e.g. Sam Volker Photography / AP). To use a real photo, get
+permission or a licensed image, save it as assets/neil.jpg, set  neil:{file:"assets/neil.jpg"}  in
+assets/assets.js, and add its credit here.
+
+PHOTOS
+------
+assets/photos/harbor-seal-pup.jpg — Harbor Seal pup.jpg
+  Author: Mike Baird from Morro Bay, USA | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Harbor_Seal_pup.jpg
+
+assets/photos/harbor-seal.jpg — -8975- Harbor seal pup (27401022669).jpg
+  Author: zoofanatic | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:-8975-_Harbor_seal_pup_(27401022669).jpg
+
+assets/photos/harbor-seal-ice.jpg — Harbor seal pup on an iceberg (269d4ae2-1dd8-b71c-076c-4aab025b0f7f).jpg
+  Author: NPS | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Harbor_seal_pup_on_an_iceberg_(269d4ae2-1dd8-b71c-076c-4aab025b0f7f).jpg
+
+assets/photos/harp-seal-pup.jpg — Harp seal whitecoat.jpg
+  Author: Hotel Kaesong | License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Harp_seal_whitecoat.jpg
+
+assets/photos/grey-seal-pup-1.jpg — Grey Seal pup, Estonia.jpg
+  Author: Jaan Minakov | License: CC BY 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Grey_Seal_pup,_Estonia.jpg
+
+assets/photos/grey-seal-pups.jpg — Grey seal pups.jpg
+  Author: Jaan Minakov | License: CC BY 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Grey_seal_pups.jpg
+
+assets/photos/seal-pup.jpg — Seal pup cute marine mammal.jpg
+  Author: U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Seal_pup_cute_marine_mammal.jpg
+
+assets/photos/sea-lion-pup-barking.jpg — Barking Sea Lion Pup.jpg
+  Author: Orbitgal | License: CC BY-SA 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Barking_Sea_Lion_Pup.jpg
+
+assets/photos/galapagos-sea-lion-pup.jpg — Galápagos sea lion pup (Zalophus wollebaeki).jpg
+  Author: E bailey | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lion_pup_(Zalophus_wollebaeki).jpg
+
+assets/photos/sea-lion-pup-zoo.jpg — At Dublin Zoo (Ireland) - Male Californian Sea Lion Pup (7890736076).jpg
+  Author: William Murphy from Dublin, Ireland | License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:At_Dublin_Zoo_(Ireland)_-_Male_Californian_Sea_Lion_Pup_(7890736076).jpg
+
+assets/photos/walrus-calf.jpg — A curious pacific walrus calf checks out the photographer from the icy water.jpg
+  Author: Joel Garlich-Miller, U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:A_curious_pacific_walrus_calf_checks_out_the_photographer_from_the_icy_water.jpg
+
+assets/photos/walrus.jpg — Walrus (Odobenus rosmarus) on Svalbard.jpg
+  Author: AWeith | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg
+
+assets/photos/elephant-seal-pup-1.jpg — Northern Elephant-seal-pup.jpg
+  Author: unknown | License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Northern_Elephant-seal-pup.jpg
+
+assets/photos/elephant-seal-pup-2.jpg — Elephant seal pup.jpg
+  Author: Chuck Abbe | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Elephant_seal_pup.jpg
+
+assets/photos/fur-seal-pup-wet.jpg — New Zealand Fur Seal pup (Arctocephalus forsteri), wet.jpg
+  Author: Avenue | License: CC BY-SA 3.0
+  Source: https://commons.wikimedia.org/wiki/File:New_Zealand_Fur_Seal_pup_(Arctocephalus_forsteri),_wet.jpg
+
+assets/photos/fur-seal-pup-snoozing.jpg — Fur Seal Pup Snoozing.jpg
+  Author: Les Williams | License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Fur_Seal_Pup_Snoozing.jpg
+
+assets/photos/australian-fur-seal.jpg — Australian fur seal (Arctocephalus pusillus doriferus) juvenile Bruny.jpg
+  Author: Charles J. Sharp | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Australian_fur_seal_(Arctocephalus_pusillus_doriferus)_juvenile_Bruny.jpg
+
+assets/photos/cape-fur-seal-pup.jpg — 014 Baby cape fur seal sleeping at Cape cross Photo by Giles Laurent.jpg
+  Author: Giles Laurent | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:014_Baby_cape_fur_seal_sleeping_at_Cape_cross_Photo_by_Giles_Laurent.jpg
+
+assets/photos/manatee-cow-calf.jpg — Manatee cow and calf swimming side by side.jpg
+  Author: Perrine Doug, U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Manatee_cow_and_calf_swimming_side_by_side.jpg
+
+assets/photos/manatee-closeup.jpg — Close-up of a Manatee underwater (9255095429).jpg
+  Author: evergladesnps | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Close-up_of_a_Manatee_underwater_(9255095429).jpg
+
+VIDEOS
+------
+assets/videos/sea-lion-beach.mp4 — Sea Lion Walking on the Beach.webm (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: Katja Schulz | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Sea_Lion_Walking_on_the_Beach.webm
+
+assets/videos/galapagos-sea-lions.mp4 — Galapagos sea lions.webm (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: Nobsch | License: CC BY 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Galapagos_sea_lions.webm
+
+assets/videos/harbor-seal.mp4 — Harbor seal 2024 10 19 03.webm (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: Alexis Lours | License: CC BY 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Harbor_seal_2024_10_19_03.webm
+
+assets/videos/elephant-seals.mp4 — Piedras Blancas Elephant Seal Rookery (28474529184).webm (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: blmcalifornia | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Piedras_Blancas_Elephant_Seal_Rookery_(28474529184).webm
+
+assets/videos/fur-seal-pup.mp4 — Mommy and Baby fiurseal, Nightingale Island.webm (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: Brian Gratwicke | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Mommy_and_Baby_fiurseal,_Nightingale_Island.webm
+
+assets/videos/walrus.mp4 — Dolfinarium uitgebreid met walrussenbassin-33704.ogv (trimmed, transcoded to H.264 MP4, audio removed)
+  Author: Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder) | License: CC BY-SA 3.0 nl
+  Source: https://commons.wikimedia.org/wiki/File:Dolfinarium_uitgebreid_met_walrussenbassin-33704.ogv

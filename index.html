@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seal of Approval - Find the Flipped Number</title>
+<style>
+:root{
+  --deep:#0b5d8f; --mid:#1795c9; --light:#7fd6f0; --foam:#e9fbff; --sun:#ffd23f; --coral:#ff7a6b; --mint:#3ed6a0; --ink:#12344d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Comic Sans MS","Comic Relief","Chalkboard SE","Trebuchet MS",Verdana,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(#bff0ff 0%,#8fdcf5 28%,#46b6e0 62%,#1d86bd 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+.bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bubbles i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff9,#fff2);border:2px solid #fff8;
+  animation:rise var(--d) linear infinite;left:var(--x);animation-delay:var(--dl)}
+@keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
+.waves{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:0;pointer-events:none;opacity:.55}
+.waves svg{width:200%;height:100%;animation:wave 9s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+.app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:12px 14px 90px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mascot{width:92px;height:92px;flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+h1{margin:0;font-size:clamp(26px,5vw,42px);color:#fff;text-shadow:0 3px 0 var(--deep),0 6px 12px #0006;letter-spacing:1px;line-height:1}
+h1 small{display:block;font-size:.42em;color:var(--foam);text-shadow:0 2px 0 var(--deep);margin-top:6px;letter-spacing:0}
+.title-wrap{flex:1;min-width:220px}
+.tools{display:flex;gap:8px}
+.icon-btn{border:none;border-radius:14px;padding:8px 12px;font:inherit;font-size:16px;cursor:pointer;background:#fffd;color:var(--deep);box-shadow:0 3px 0 #0b5d8f66}
+.icon-btn:active{transform:translateY(2px);box-shadow:none}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:#ffffffd9;border-radius:18px;padding:8px 14px;box-shadow:0 4px 0 #0b5d8f55;position:relative}
+.stat b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#2a7aa8}
+.stat span.v{font-size:28px;font-weight:bold;color:var(--deep)}
+.bar{height:14px;background:#cdeefa;border-radius:10px;overflow:hidden;margin-top:4px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:10px;transition:width .5s}
+
+.prompt{text-align:center;background:#fffc;border-radius:18px;padding:10px 14px;font-size:clamp(17px,3vw,22px);margin-bottom:12px;box-shadow:0 4px 0 #0b5d8f44}
+.prompt .demo{display:inline-block;font-size:1.5em;font-weight:bold;color:var(--deep);padding:0 6px}
+.prompt .demo.flip{transform:scaleX(-1);color:var(--coral)}
+
+#board{
+  background:#ffffff8c;border:4px dashed #fff;border-radius:26px;padding:14px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--tile,110px),1fr));gap:12px;
+  justify-items:center;align-items:center;min-height:240px;
+}
+.tile{
+  width:var(--tile,110px);height:calc(var(--tile,110px)*.9);border-radius:22px;border:4px solid #fff;
+  background:var(--bg,#fff);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 0 #0b5d8f55;position:relative;padding:0;font-family:inherit;
+  transition:transform .12s, box-shadow .12s, border-color .12s;
+  transform:translate(var(--tx,0),var(--ty,0));
+  -webkit-tap-highlight-color:transparent;
+}
+.tile:hover{transform:translate(var(--tx,0),var(--ty,0)) scale(1.06)}
+.tile .num{display:inline-block;font-size:var(--fs,52px);font-weight:bold;color:var(--fg,#12344d);line-height:1;
+  transform:rotate(var(--rot,0deg)) var(--flip,scale(1,1));pointer-events:none;user-select:none}
+.tile.selected{border-color:var(--sun);background:#fff6c8;box-shadow:0 0 0 5px #ffd23f99,0 0 22px 6px #ffd23f;transform:translate(var(--tx,0),var(--ty,0)) scale(1.1)}
+.tile.selected::after{content:"✓";position:absolute;top:-12px;right:-10px;width:30px;height:30px;border-radius:50%;
+  background:var(--mint);color:#fff;font:bold 20px/30px sans-serif;text-align:center;box-shadow:0 2px 0 #0006}
+.tile.missed{border-color:var(--mint);background:#d8fff0;animation:pulse .9s ease-in-out infinite;box-shadow:0 0 0 5px #3ed6a099}
+.tile.missed::before{content:"you missed this one";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  font:bold 11px sans-serif;background:var(--mint);color:#06402c;padding:2px 8px;border-radius:10px;white-space:nowrap;z-index:2}
+.tile.wrongpick{border-color:var(--coral);background:#ffe7e3;box-shadow:0 0 0 5px #ff7a6b66}
+.tile.wrongpick::before{content:"this one's facing the right way";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  font:bold 10px sans-serif;background:var(--coral);color:#fff;padding:2px 6px;border-radius:10px;white-space:nowrap;z-index:2}
+.tile.rightpick{border-color:var(--mint);background:#d8fff0}
+.tile.rightpick::after{content:"✓";position:absolute;top:-12px;right:-10px;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#fff;font:bold 20px/30px sans-serif;text-align:center}
+@keyframes pulse{50%{transform:translate(var(--tx,0),var(--ty,0)) scale(1.1)}}
+#board.locked .tile{cursor:default}
+
+.actions{display:flex;justify-content:center;gap:14px;margin:18px 0 6px;flex-wrap:wrap;align-items:center}
+.msg{text-align:center;min-height:30px;font-size:19px;color:#fff;text-shadow:0 2px 0 var(--deep);margin:6px 0}
+.big-btn{
+  font:inherit;font-weight:bold;font-size:clamp(22px,4vw,32px);padding:14px 44px;border:none;border-radius:40px;cursor:pointer;
+  color:#fff;background:linear-gradient(#ff9a6b,var(--coral));box-shadow:0 7px 0 #b8473a,0 10px 18px #0004;letter-spacing:1px;
+}
+.big-btn:hover{filter:brightness(1.07)}
+.big-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #b8473a}
+.big-btn.green{background:linear-gradient(#5fe8b8,var(--mint));box-shadow:0 7px 0 #1f8f68,0 10px 18px #0004}
+.big-btn.green:active{box-shadow:0 2px 0 #1f8f68}
+.big-btn:disabled{opacity:.5;cursor:default}
+.small-btn{font:inherit;font-size:16px;padding:8px 18px;border:none;border-radius:20px;background:#ffffffdd;color:var(--deep);cursor:pointer;box-shadow:0 3px 0 #0b5d8f66}
+
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#052f4acc;padding:12px;overflow:auto}
+.overlay.show{display:flex}
+.card{background:linear-gradient(#fff,#e9fbff);border-radius:30px;padding:18px 22px 22px;max-width:760px;width:100%;text-align:center;
+  box-shadow:0 12px 0 #0b5d8f88,0 20px 40px #0008;position:relative;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.card h2{margin:0 0 8px;font-size:clamp(34px,8vw,64px);color:var(--coral);text-shadow:0 3px 0 #ffd23f;line-height:1}
+.card .photo{max-width:100%;max-height:46vh;border-radius:20px;border:6px solid #fff;box-shadow:0 6px 18px #0006;background:#bde}
+.card .caption{font-size:clamp(22px,4vw,32px);font-weight:bold;color:var(--deep);margin:10px 0}
+.card .sub{font-size:18px;margin:6px 0 12px}
+.card.neil{background:linear-gradient(#fff6c8,#ffe08a);box-shadow:0 12px 0 #c28a00,0 20px 40px #0008,0 0 60px #ffd23f}
+.card.neil h2{color:#b8473a;text-shadow:0 3px 0 #fff;animation:rainbow 2s linear infinite;font-size:clamp(30px,7vw,54px)}
+@keyframes rainbow{50%{transform:scale(1.05) rotate(-1.5deg)}}
+.rare{display:inline-block;background:linear-gradient(90deg,#ff7a6b,#ffd23f,#3ed6a0,#1795c9);color:#fff;font-weight:bold;padding:3px 14px;border-radius:20px;margin-bottom:8px;text-shadow:0 2px 0 #0004;letter-spacing:2px}
+.neil-ph{width:min(100%,520px);margin:0 auto;border-radius:20px;border:6px solid #fff;background:#cfeefa;padding:6px;box-shadow:0 6px 18px #0006}
+.neil-note{font-size:14px;color:#7a4b00;margin-top:2px}
+video{max-width:100%;max-height:56vh;border-radius:18px;border:6px solid #fff;background:#000;box-shadow:0 6px 18px #0006}
+.close-x{position:absolute;top:10px;right:14px;border:none;background:var(--coral);color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;font-family:sans-serif;box-shadow:0 3px 0 #b8473a}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;left:var(--x);background:var(--c);animation:fall var(--d) linear forwards;animation-delay:var(--dl);border-radius:3px}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+.vlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0 1px 0 var(--deep)}
+@media (max-width:520px){.mascot{width:64px;height:64px}.stat span.v{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+<div class="waves"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#fff" d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 T 750 35 T 900 35 T 1050 35 T 1200 35 V70 H0Z"/></svg></div>
+
+<div class="app">
+  <header>
+    <svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-label="Cute seal mascot">
+      <ellipse cx="60" cy="100" rx="42" ry="14" fill="#2a8fc0" opacity=".35"/>
+      <path d="M18 88 Q8 100 20 104 Q28 98 30 90Z" fill="#7d8aa0"/>
+      <path d="M102 88 Q112 100 100 104 Q92 98 90 90Z" fill="#7d8aa0"/>
+      <ellipse cx="60" cy="72" rx="40" ry="34" fill="#a9b6c9"/>
+      <ellipse cx="60" cy="82" rx="26" ry="22" fill="#e7eef7"/>
+      <circle cx="60" cy="48" r="30" fill="#b9c5d6"/>
+      <ellipse cx="60" cy="58" rx="18" ry="13" fill="#eef3fa"/>
+      <circle cx="48" cy="44" r="6.5" fill="#12344d"/><circle cx="72" cy="44" r="6.5" fill="#12344d"/>
+      <circle cx="50" cy="42" r="2.3" fill="#fff"/><circle cx="74" cy="42" r="2.3" fill="#fff"/>
+      <ellipse cx="60" cy="53" rx="6" ry="4.4" fill="#12344d"/>
+      <path d="M52 61 Q60 68 68 61" stroke="#12344d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="38" cy="56" r="5" fill="#ff9aa8" opacity=".6"/><circle cx="82" cy="56" r="5" fill="#ff9aa8" opacity=".6"/>
+      <g stroke="#12344d" stroke-width="1.4" stroke-linecap="round"><path d="M44 55 L30 52M44 58 L30 59M76 55 L90 52M76 58 L90 59"/></g>
+      <path d="M44 20 L52 28 L36 28Z" fill="#ffd23f"/><path d="M60 14 L68 26 L52 26Z" fill="#ff7a6b"/><path d="M76 20 L84 28 L68 28Z" fill="#ffd23f"/>
+    </svg>
+    <div class="title-wrap">
+      <h1>Seal of Approval<small>Find the Flipped Number!</small></h1>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="btnVideos" title="Watch your unlocked seal videos">🎬 Videos</button>
+      <button class="icon-btn" id="btnSound" title="Sound on/off" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Your score">
+    <div class="stat"><b>Rounds approved</b><span class="v" id="stApproved">0</span></div>
+    <div class="stat"><b>Next seal video</b><span class="v" id="stProg">0/20</span><div class="bar"><div id="stBar"></div></div></div>
+    <div class="stat"><b>Neil sightings</b><span class="v" id="stNeil">0</span></div>
+    <div class="stat"><b>Level</b><span class="v" id="stLevel">1</span></div>
+  </section>
+
+  <div class="prompt" id="prompt">Tap every number that is facing the <b>wrong way</b>, then press <b>SUBMIT</b>!
+    &nbsp; Normal: <span class="demo">2</span> &nbsp; Wrong way: <span class="demo flip">2</span></div>
+
+  <main id="board" aria-label="Numbers"></main>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="actions">
+    <button class="big-btn" id="btnSubmit">SUBMIT</button>
+    <button class="small-btn" id="btnNew">New round</button>
+  </div>
+  <footer>Photos and videos from Wikimedia Commons &middot; see CREDITS.txt</footer>
+</div>
+
+<div class="overlay" id="ovGood" role="dialog" aria-modal="true" aria-label="Good job">
+  <div class="card" id="goodCard">
+    <h2>Good job!</h2>
+    <div class="sub" id="goodSub">Seal of Approval!</div>
+    <img class="photo" id="goodPhoto" alt="">
+    <div class="caption" id="goodCap"></div>
+    <button class="big-btn green" id="btnNext">Next round</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovNeil" role="dialog" aria-modal="true" aria-label="Neil the Seal">
+  <div class="card neil" id="neilCard">
+    <div class="rare">★ SUPER RARE ★</div>
+    <h2>You found NEIL THE SEAL!</h2>
+    <div id="neilPic"></div>
+    <div class="caption">Neil the Seal! The famous elephant seal from Tasmania, Australia</div>
+    <div class="sub" id="neilCount"></div>
+    <button class="big-btn green" id="btnNeilNext">Awesome!</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovVideo" role="dialog" aria-modal="true" aria-label="Seal video">
+  <div class="card">
+    <button class="close-x" id="btnVideoClose" aria-label="Close">✕</button>
+    <h2 style="font-size:clamp(28px,6vw,48px)">Seal video unlocked!</h2>
+    <div class="caption" id="videoCap"></div>
+    <video id="video" playsinline controls preload="auto"></video>
+    <div style="margin-top:12px"><button class="big-btn green" id="btnVideoDone">Back to the game</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ovList" role="dialog" aria-modal="true" aria-label="My videos">
+  <div class="card">
+    <button class="close-x" id="btnListClose" aria-label="Close">✕</button>
+    <h2 style="font-size:clamp(28px,6vw,46px)">My seal videos</h2>
+    <div class="sub" id="listSub"></div>
+    <div class="vlist" id="vlist"></div>
+  </div>
+</div>
+
+<script src="assets/assets.js"></script>
+<script>
+(function(){
+"use strict";
+var VIDEO_EVERY=20, NEIL_CHANCE=0.2, KEY="sealOfApproval.v1";
+var ASSETS=window.SEAL_ASSETS||{photos:[],videos:[]};
+var $=function(id){return document.getElementById(id)};
+
+var state={approved:0,neil:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){for(var k in state) if(k in s) state[k]=s[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+/* ---------- sound (WebAudio) ---------- */
+var AC=null;
+function ctx(){ if(!AC){var C=window.AudioContext||window.webkitAudioContext; if(C){try{AC=new C();}catch(e){}}} if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+function tone(freq,t0,dur,type,vol,glideTo){
+  var a=ctx(); if(!a||state.muted)return;
+  var o=a.createOscillator(),g=a.createGain();
+  o.type=type||"triangle"; o.frequency.setValueAtTime(freq,a.currentTime+t0);
+  if(glideTo) o.frequency.exponentialRampToValueAtTime(glideTo,a.currentTime+t0+dur);
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.2,a.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
+  o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+0.05);
+}
+function arf(t0){ /* cute seal "arf": a short gliding buzzy bark through a soft filter */
+  var a=ctx(); if(!a||state.muted)return;
+  var o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();
+  o.type="sawtooth"; f.type="lowpass"; f.frequency.value=900; f.Q.value=4;
+  o.frequency.setValueAtTime(520,a.currentTime+t0); o.frequency.exponentialRampToValueAtTime(240,a.currentTime+t0+0.16);
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(0.28,a.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+0.2);
+  o.connect(f);f.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+0.25);
+}
+var sfx={
+  pick:function(){tone(660,0,0.07,"sine",0.12);},
+  good:function(){arf(0);arf(0.22);[523,659,784,1047].forEach(function(f,i){tone(f,0.5+i*0.11,0.25,"triangle",0.18);});},
+  oops:function(){tone(392,0,0.18,"sine",0.15);tone(330,0.18,0.28,"sine",0.15);},
+  neil:function(){arf(0);[784,988,1175,1568,1175,1568,1976].forEach(function(f,i){tone(f,0.3+i*0.1,0.22,"square",0.08);});arf(1.2);},
+  video:function(){[523,659,784].forEach(function(f,i){tone(f,i*0.12,0.3,"triangle",0.18);});}
+};
+
+function rnd(n){return Math.floor(Math.random()*n);}
+function pick(a){return a[rnd(a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nextFromDeck(name,total,avoid){
+  var d=state[name];
+  if(!d||!d.length){d=shuffle(Array.apply(null,Array(total)).map(function(_,i){return i;})); if(avoid!=null&&d.length>1&&d[d.length-1]===avoid){d.unshift(d.pop());} }
+  var v=d.pop(); if(v>=total)v=rnd(total); state[name]=d; return v;
+}
+var lastPhoto=null;
+
+/* ---------- round generation ----------
+   Only digits that look DIFFERENT when mirrored may be used in a flipped number: 2,3,4,5,6,7,9.
+   0, 1 and 8 look the same mirrored, so they are NEVER flipped (they may appear as normal filler). */
+var FLIP_DIGITS=[2,3,4,5,6,7,9];
+var VFLIP_DIGITS=[2,4,5,6,7,9]; /* 3 looks the same upside-down, so skip it for upside-down numbers */
+var ALL_DIGITS=[0,1,2,3,4,5,6,7,8,9];
+var COLORS=[["#ffffff","#12344d"],["#fff3c4","#7a3b00"],["#d9f7ff","#0b5d8f"],["#ffe1e8","#9a2146"],["#e0ffe9","#136b3d"]];
+function level(){return Math.floor(state.approved/3)+1;}
+function genNumber(len,digits,noLeadZero){
+  var s="";
+  for(var i=0;i<len;i++){var d=pick(digits); if(i===0&&noLeadZero&&d===0){i--;continue;} s+=d;}
+  return s;
+}
+function config(){
+  var r=state.approved;
+  var count=Math.min(23+Math.floor(r/2),43);
+  var flips=Math.min(2+Math.floor(r/5),6);
+  var pTwo=r<4?0:r<10?0.3:r<20?0.5:0.6;
+  var pThree=r<35?0:0.25;
+  var pV=r<8?0:0.4;
+  return {count:count,flips:flips,pTwo:pTwo,pThree:pThree,pV:pV,tilt:Math.min(3+r*0.4,12),
+          tile:count<=26?92:count<=34?80:70};
+}
+function genLen(c){var x=Math.random(); if(x<c.pThree)return 3; if(x<c.pThree+c.pTwo)return 2; return 1;}
+function makeRound(){
+  var c=config(), used={}, items=[], i;
+  function uniq(len,digits){var s,t=0;do{s=genNumber(len,digits,len>1);t++;}while(used[s]&&t<40);used[s]=1;return s;}
+  for(i=0;i<c.flips;i++){
+    var kind=Math.random()<c.pV?"v":"h";
+    items.push({text:uniq(genLen(c),kind==="v"?VFLIP_DIGITS:FLIP_DIGITS),flip:kind});
+  }
+  while(items.length<c.count){
+    items.push({text:uniq(genLen(c),ALL_DIGITS),flip:"none"});
+  }
+  items=shuffle(items);
+  var col=state.approved<12?null:pick(COLORS); /* later rounds: every tile shares one colour so nothing stands out */
+  items.forEach(function(it){
+    var cc=col||pick(COLORS); it.bg=cc[0]; it.fg=cc[1];
+    it.rot=(Math.random()*2-1)*c.tilt; it.tx=Math.round((Math.random()*2-1)*6); it.ty=Math.round((Math.random()*2-1)*6);
+  });
+  return {items:items,cfg:c};
+}
+
+var round=null, selected={}, locked=false;
+var board=$("board");
+function render(){
+  board.innerHTML=""; board.classList.remove("locked");
+  board.style.setProperty("--tile",round.cfg.tile+"px");
+  round.items.forEach(function(it,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tile"; b.dataset.idx=idx; b.dataset.flip=it.flip;
+    b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","number "+it.text);
+    var fs=round.cfg.tile*(it.text.length>2?0.34:it.text.length>1?0.46:0.58);
+    b.style.cssText="--bg:"+it.bg+";--fg:"+it.fg+";--rot:"+it.rot.toFixed(1)+"deg;--tx:"+it.tx+"px;--ty:"+it.ty+"px;--fs:"+fs+"px;"+
+      "--flip:"+(it.flip==="h"?"scale(-1,1)":it.flip==="v"?"scale(1,-1)":"scale(1,1)");
+    var sp=document.createElement("span"); sp.className="num"; sp.textContent=it.text; b.appendChild(sp);
+    b.addEventListener("click",function(){toggle(idx);});
+    board.appendChild(b);
+  });
+}
+function tileEl(i){return board.children[i];}
+function toggle(i){
+  if(locked)return;
+  var el=tileEl(i);
+  if(selected[i]){delete selected[i];el.classList.remove("selected");el.setAttribute("aria-pressed","false");}
+  else{selected[i]=true;el.classList.add("selected");el.setAttribute("aria-pressed","true");sfx.pick();}
+  setMsg("");
+}
+function setMsg(t){$("msg").textContent=t;}
+function newRound(){
+  round=makeRound(); selected={}; locked=false; render(); setMsg(""); $("btnSubmit").disabled=false;
+  $("btnNew").textContent="New round";
+  updateStats();
+}
+function updateStats(){
+  $("stApproved").textContent=state.approved;
+  var p=state.approved%VIDEO_EVERY; $("stProg").textContent=p+"/"+VIDEO_EVERY;
+  $("stBar").style.width=(p/VIDEO_EVERY*100)+"%";
+  $("stNeil").textContent=state.neil;
+  $("stLevel").textContent=level();
+}
+
+function submit(){
+  if(locked)return;
+  var picked=Object.keys(selected).map(Number);
+  if(!picked.length){setMsg("Tap the numbers that are facing the wrong way first!");sfx.oops();return;}
+  var flippedIdx=[];
+  round.items.forEach(function(it,ix){if(it.flip!=="none")flippedIdx.push(ix);});
+  var missed=flippedIdx.filter(function(ix){return !selected[ix];});
+  var wrong=picked.filter(function(ix){return round.items[ix].flip==="none";});
+  locked=true; board.classList.add("locked");
+  if(!missed.length&&!wrong.length){ win(); }
+  else{
+    sfx.oops();
+    round.items.forEach(function(it,ix){
+      var el=tileEl(ix); el.classList.remove("selected");
+      if(wrong.indexOf(ix)>=0) el.classList.add("wrongpick");
+      else if(missed.indexOf(ix)>=0) el.classList.add("missed");
+      else if(selected[ix]) el.classList.add("rightpick");
+    });
+    var found=flippedIdx.length-missed.length;
+    setMsg("So close! You found "+found+" of "+flippedIdx.length+". Look at the glowing ones, then try a new round - you've got this!");
+    $("btnSubmit").disabled=true;
+    $("btnNew").textContent="Try a new round";
+  }
+}
+$("btnSubmit").addEventListener("click",submit);
+$("btnNew").addEventListener("click",newRound);
+
+var pendingVideo=false;
+function confetti(){
+  var wrap=document.createElement("div"); wrap.className="confetti";
+  var cols=["#ff7a6b","#ffd23f","#3ed6a0","#1795c9","#fff","#ff9ad5"];
+  for(var i=0;i<70;i++){var e=document.createElement("i");
+    e.style.cssText="--x:"+rnd(100)+"%;--c:"+pick(cols)+";--d:"+(2+Math.random()*2).toFixed(2)+"s;--dl:"+(Math.random()*0.8).toFixed(2)+"s;--r:"+(360+rnd(720))+"deg";
+    wrap.appendChild(e);}
+  document.body.appendChild(wrap); setTimeout(function(){wrap.remove();},4800);
+}
+function win(){
+  state.approved++;
+  var isNeil=Math.random()<NEIL_CHANCE;   /* 20% chance of the rare Neil screen after each correct round */
+  if(isNeil) state.neil++;
+  pendingVideo=(state.approved%VIDEO_EVERY===0)&&ASSETS.videos.length>0;
+  save(); updateStats();
+  confetti();
+  if(isNeil){ showNeil(); } else { showGood(); }
+}
+function showGood(){
+  var n=ASSETS.photos.length, ph=null;
+  if(n){var ix=nextFromDeck("photoDeck",n,lastPhoto); lastPhoto=ix; ph=ASSETS.photos[ix];}
+  var img=$("goodPhoto");
+  if(ph){img.style.display="";img.src=ph.file;img.alt=ph.label;$("goodCap").textContent=ph.label;}
+  else{img.style.display="none";$("goodCap").textContent="";}
+  $("goodSub").textContent=pendingVideo?"That is "+VIDEO_EVERY+" approved rounds - a seal video is unlocked!":"Seal of approval earned! Rounds approved: "+state.approved;
+  $("btnNext").textContent=pendingVideo?"Watch your seal video! 🎬":"Next round";
+  $("ovGood").classList.add("show"); sfx.good();
+}
+function showNeil(){
+  var cfg=ASSETS.neil||{};
+  var holder=$("neilPic"); holder.innerHTML="";
+  if(cfg.file){
+    var img=new Image(); img.className="photo"; img.alt="Neil the Seal, the elephant seal from Tasmania"; img.id="neilPhoto";
+    img.onerror=function(){ holder.innerHTML=""; holder.appendChild(neilCartoon()); };
+    img.src=cfg.file; holder.appendChild(img);
+  } else { holder.appendChild(neilCartoon()); }
+  $("neilCount").textContent="Neil sightings: "+state.neil+(pendingVideo?"  (and a seal video is coming up!)":"");
+  $("btnNeilNext").textContent=pendingVideo?"Awesome! Now watch your seal video 🎬":"Awesome!";
+  $("ovNeil").classList.add("show"); sfx.neil();
+}
+function neilCartoon(){
+  var d=document.createElement("div"); d.className="neil-ph"; d.id="neilCartoon";
+  d.innerHTML='<svg viewBox="0 0 300 160" width="100%" role="img" aria-label="Cartoon of Neil the elephant seal">'+
+   '<rect width="300" height="160" rx="10" fill="#9fdcf0"/><rect y="118" width="300" height="42" fill="#c9b27c"/>'+
+   '<path d="M20 125 Q80 70 170 90 Q230 100 250 125 Q150 150 20 125Z" fill="#6c6a63"/>'+
+   '<path d="M20 125 Q10 135 40 135 Q35 125 30 120Z" fill="#59574f"/>'+
+   '<circle cx="205" cy="82" r="30" fill="#7c7a72"/><ellipse cx="236" cy="96" rx="22" ry="15" fill="#8a887f"/>'+
+   '<ellipse cx="248" cy="96" rx="9" ry="9" fill="#6c6a63"/><circle cx="212" cy="74" r="6" fill="#12344d"/><circle cx="214" cy="72" r="2" fill="#fff"/>'+
+   '<path d="M175 105 Q160 135 190 130Z" fill="#59574f"/>'+
+   '<polygon points="270,150 280,128 290,150" fill="#ff7a6b"/><polygon points="262,150 268,138 274,150" fill="#ffd23f"/></svg>'+
+   '<div class="neil-note">Neil the elephant seal (cartoon drawing)</div>';
+  return d;
+}
+function afterReward(){
+  $("ovGood").classList.remove("show"); $("ovNeil").classList.remove("show");
+  if(pendingVideo){pendingVideo=false;playVideo(nextVideoIndex(),true);}
+  else newRound();
+}
+function nextVideoIndex(){
+  var ix=nextFromDeck("videoDeck",ASSETS.videos.length,null);
+  if(state.unlocked.indexOf(ix)<0) state.unlocked.push(ix);
+  state.videosSeen++; save(); return ix;
+}
+$("btnNext").addEventListener("click",afterReward);
+$("btnNeilNext").addEventListener("click",afterReward);
+
+var afterVideoNewRound=false;
+function playVideo(ix,fromUnlock){
+  var v=ASSETS.videos[ix]; if(!v){newRound();return;}
+  afterVideoNewRound=!!fromUnlock;
+  var el=$("video"); el.pause(); el.removeAttribute("src"); el.src=v.file; el.load();
+  $("videoCap").textContent=v.label;
+  $("ovList").classList.remove("show"); $("ovVideo").classList.add("show"); sfx.video();
+  var p=el.play(); if(p&&p.catch)p.catch(function(){});
+}
+function closeVideo(){
+  var el=$("video"); el.pause(); $("ovVideo").classList.remove("show");
+  if(afterVideoNewRound){afterVideoNewRound=false;newRound();}
+}
+$("btnVideoClose").addEventListener("click",closeVideo);
+$("btnVideoDone").addEventListener("click",closeVideo);
+$("btnVideos").addEventListener("click",function(){
+  var l=$("vlist"); l.innerHTML="";
+  state.unlocked.forEach(function(ix){
+    if(!ASSETS.videos[ix])return;
+    var b=document.createElement("button"); b.className="small-btn"; b.textContent="▶ "+ASSETS.videos[ix].label;
+    b.addEventListener("click",function(){playVideo(ix,false);}); l.appendChild(b);
+  });
+  var left=VIDEO_EVERY-(state.approved%VIDEO_EVERY);
+  $("listSub").textContent=state.unlocked.length?("Tap one to watch again. Next new video in "+left+" more approved round"+(left===1?"":"s")+"!"):("No videos yet! Get "+left+" more approved round"+(left===1?"":"s")+" to unlock your first one.");
+  $("ovList").classList.add("show");
+});
+$("btnListClose").addEventListener("click",function(){$("ovList").classList.remove("show");});
+
+function paintSound(){$("btnSound").textContent=state.muted?"🔇":"🔊";$("btnSound").setAttribute("aria-pressed",String(!state.muted));}
+$("btnSound").addEventListener("click",function(){state.muted=!state.muted;save();paintSound();if(!state.muted)sfx.pick();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("ovList").classList.contains("show"))$("ovList").classList.remove("show");});
+
+(function(){var b=$("bubbles");for(var i=0;i<14;i++){var e=document.createElement("i");
+  e.style.cssText="--s:"+(10+rnd(26))+"px;--x:"+rnd(100)+"%;--d:"+(9+rnd(10))+"s;--dl:-"+rnd(14)+"s";b.appendChild(e);}})();
+
+/* test hooks (harmless for players) */
+window.SealGame={
+  state:state,
+  getRound:function(){return round;},
+  flippedIndexes:function(){var a=[];round.items.forEach(function(it,i){if(it.flip!=="none")a.push(i);});return a;},
+  submit:submit, newRound:newRound
+};
+
+paintSound(); newRound();
+})();
+</script>
+</body>
+</html>
