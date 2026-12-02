@@ -121,6 +121,82 @@ video{max-width:100%;max-height:56vh;border-radius:18px;border:6px solid #fff;ba
 footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0 1px 0 var(--deep)}
 @media (max-width:520px){.mascot{width:64px;height:64px}.stat span.v{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+/* ---- rarity system ---- */
+.rarity-pill{display:inline-block;font-weight:bold;padding:4px 16px;border-radius:20px;letter-spacing:2px;font-size:14px;color:#fff;text-shadow:0 2px 0 #0005;margin:2px 0 8px;border:3px solid #fff;box-shadow:0 3px 0 #0003}
+.rp-common{background:#8a9bb0}
+.rp-uncommon{background:#2faf62;box-shadow:0 3px 0 #1a6d3c,0 0 8px #2faf6288}
+.rp-rare{background:#2b6de0;box-shadow:0 3px 0 #163e86,0 0 12px #2b6de088}
+.rp-legendary{background:linear-gradient(90deg,#ffb703,#ff7a18);box-shadow:0 3px 0 #b85d00,0 0 18px #ffd23f;animation:glowpulse 1.2s ease-in-out infinite}
+.rp-mythic{background:linear-gradient(90deg,#9b4dff,#ff4de8);box-shadow:0 3px 0 #6a1ea8,0 0 20px #d47cff;animation:glowpulse 1.1s ease-in-out infinite}
+.rp-secret{background:linear-gradient(90deg,#111,#444);color:#ffd23f;border-color:#ffd23f;box-shadow:0 0 18px #ffd23f;animation:glowpulse 1s ease-in-out infinite}
+.rp-godly{background:linear-gradient(90deg,#ffd23f,#fff,#ff7a6b,#c77dff,#ffd23f);background-size:200% 100%;color:#5a2a00;text-shadow:0 1px 0 #fff;animation:godlyshift 2s linear infinite;box-shadow:0 0 24px #ffd23f}
+@keyframes glowpulse{50%{filter:brightness(1.15)}}
+@keyframes godlyshift{to{background-position:200% 0}}
+.new-badge{display:inline-block;background:#ff4d6d;color:#fff;font-weight:bold;font-size:13px;padding:3px 10px;border-radius:12px;margin-left:6px;letter-spacing:1px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+
+.card.r-uncommon{box-shadow:0 12px 0 #1f8f68,0 20px 40px #0008,0 0 30px #3ed6a088}
+.card.r-rare{box-shadow:0 12px 0 #163e86,0 20px 40px #0008,0 0 36px #2b6de0aa}
+.card.r-legendary{background:linear-gradient(#fff8dc,#ffe08a);box-shadow:0 12px 0 #c28a00,0 20px 40px #0008,0 0 50px #ffd23f}
+.card.r-legendary h2{color:#b86a00;text-shadow:0 3px 0 #fff}
+.card.r-mythic{background:linear-gradient(#f3e8ff,#e8c4ff);box-shadow:0 12px 0 #6a1ea8,0 20px 40px #0008,0 0 50px #d47cff}
+.card.r-mythic h2{color:#6a1ea8;text-shadow:0 3px 0 #fff}
+.card.r-secret{background:linear-gradient(#1a1a22,#323240);color:#fff;box-shadow:0 12px 0 #000,0 20px 40px #0008,0 0 50px #ffd23f}
+.card.r-secret h2{color:#ffd23f;text-shadow:0 3px 0 #000}
+.card.r-secret .caption,.card.r-secret .sub{color:#ffe9a0}
+.card.r-godly{background:linear-gradient(#fff6c8,#ffe08a 40%,#ffd0e8);box-shadow:0 12px 0 #c28a00,0 20px 40px #0008,0 0 70px #ffd23f}
+.card.r-godly h2{color:#b8473a;text-shadow:0 3px 0 #fff;animation:rainbow 2s linear infinite;font-size:clamp(28px,6.5vw,54px)}
+
+.pic-wrap{position:relative;display:inline-block;max-width:100%;margin:0 auto}
+.pic-wrap .photo{display:block;max-width:100%;max-height:46vh;border-radius:20px;border:6px solid #fff;box-shadow:0 6px 18px #0006;background:#bde}
+.card.r-legendary .pic-wrap .photo,.card.r-mythic .pic-wrap .photo,.card.r-secret .pic-wrap .photo,.card.r-godly .pic-wrap .photo{box-shadow:0 0 0 4px #ffd23f,0 8px 22px #0006}
+.card.r-secret .pic-wrap .photo{box-shadow:0 0 0 4px #ffd23f,0 0 24px #ffd23f}
+
+.speech-bubble{
+  display:none;position:absolute;top:6%;left:4%;
+  background:linear-gradient(#ff9a3a,#ff6a00);
+  color:#fff;font-weight:bold;font-size:clamp(15px,3vw,22px);
+  padding:10px 14px;border-radius:22px 22px 22px 8px;border:4px solid #fff;
+  box-shadow:0 4px 0 #c44700,0 8px 16px #0005;
+  transform:rotate(-8deg);max-width:46%;line-height:1.15;z-index:2;
+  text-shadow:0 2px 0 #c44700;animation:bobble 1.4s ease-in-out infinite;
+}
+.speech-bubble.show{display:block}
+@keyframes bobble{50%{transform:rotate(-8deg) translateY(-6px) scale(1.05)}}
+.clyde-blurb{
+  display:none;margin:10px auto 4px;max-width:540px;
+  background:#1b1b1b;color:#ffd23f;border:4px dashed #ff7a6b;border-radius:16px;
+  padding:10px 16px;font-weight:bold;font-size:clamp(15px,3.1vw,21px);line-height:1.3;
+  transform:rotate(-1deg);text-align:center;
+}
+.clyde-blurb.show{display:block}
+
+.album-card{max-width:920px}
+.album-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.album-tabs button{font:inherit;font-size:13px;padding:6px 12px;border:none;border-radius:16px;background:#fff;color:var(--deep);cursor:pointer;box-shadow:0 3px 0 #0b5d8f66;font-weight:bold}
+.album-tabs button.active{color:#fff;background:var(--deep)}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;max-height:58vh;overflow:auto;padding:8px 4px 16px;text-align:left}
+.slot{border-radius:16px;background:#fff;padding:7px;border:3px solid #d5e6ef;min-height:148px;cursor:pointer;box-shadow:0 3px 0 #0b5d8f33}
+.slot:hover{transform:translateY(-2px)}
+.slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block;background:#cde}
+.slot .sil{height:92px;border-radius:10px;background:repeating-linear-gradient(45deg,#9bb8c9 0 8px,#8aa9bb 8px 16px);display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;text-shadow:0 2px 0 #0004}
+.slot .name{font-size:12px;font-weight:bold;margin-top:5px;line-height:1.2;color:var(--deep)}
+.slot.locked{cursor:default;background:#e7f3f8;opacity:.92}
+.slot.locked:hover{transform:none}
+.slot.r-uncommon{border-color:#2faf62}
+.slot.r-rare{border-color:#2b6de0}
+.slot.r-legendary{border-color:#ffb703;box-shadow:0 0 10px #ffd23f88}
+.slot.r-mythic{border-color:#c44dff;box-shadow:0 0 10px #d47cff88}
+.slot.r-secret{border-color:#ffd23f;background:#222;color:#ffd23f}
+.slot.r-secret .name{color:#ffd23f}
+.slot.r-godly{border-color:#ffd23f;box-shadow:0 0 14px #ffd23f}
+.album-detail{display:none;text-align:center;padding:8px}
+.album-detail.show{display:block}
+.rarity-head{font-size:15px;text-transform:uppercase;letter-spacing:2px;color:var(--deep);font-weight:bold;margin:12px 0 6px;text-align:left}
+.sparkle{position:fixed;inset:0;pointer-events:none;z-index:61;overflow:hidden}
+.sparkle i{position:absolute;width:10px;height:10px;left:var(--x);top:var(--y);background:var(--c);clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%);animation:twinkle var(--d) ease-in-out forwards;animation-delay:var(--dl)}
+@keyframes twinkle{0%{transform:scale(0) rotate(0);opacity:0}30%{transform:scale(1.4) rotate(40deg);opacity:1}100%{transform:scale(0) rotate(180deg);opacity:0}}
+
 </style>
 </head>
 <body>
@@ -149,6 +225,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
       <h1>Seal of Approval<small>Find the Flipped Number!</small></h1>
     </div>
     <div class="tools">
+      <button class="icon-btn" id="btnAlbum" title="Open your photo album">📒 Album (0/50)</button>
       <button class="icon-btn" id="btnVideos" title="Watch your unlocked seal videos">🎬 Videos</button>
       <button class="icon-btn" id="btnSound" title="Sound on/off" aria-pressed="true">🔊</button>
     </div>
@@ -157,7 +234,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
   <section class="stats" aria-label="Your score">
     <div class="stat"><b>Rounds approved</b><span class="v" id="stApproved">0</span></div>
     <div class="stat"><b>Next seal video</b><span class="v" id="stProg">0/20</span><div class="bar"><div id="stBar"></div></div></div>
-    <div class="stat"><b>Neil sightings</b><span class="v" id="stNeil">0</span></div>
+    <div class="stat"><b>Collection</b><span class="v" id="stCollect">0/50</span><div class="bar"><div id="stCollectBar"></div></div></div>
     <div class="stat"><b>Level</b><span class="v" id="stLevel">1</span></div>
   </section>
 
@@ -175,10 +252,15 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
 
 <div class="overlay" id="ovGood" role="dialog" aria-modal="true" aria-label="Good job">
   <div class="card" id="goodCard">
-    <h2>Good job!</h2>
+    <div class="rarity-pill rp-common" id="rarityPill">COMMON</div>
+    <h2 id="goodTitle">Good job! <span class="new-badge" id="newBadge" style="display:none">NEW!</span></h2>
     <div class="sub" id="goodSub">Seal of Approval!</div>
-    <img class="photo" id="goodPhoto" alt="">
+    <div class="pic-wrap" id="goodPicWrap">
+      <img class="photo" id="goodPhoto" alt="">
+      <div class="speech-bubble" id="neilSpeech">My Traffic Cone!</div>
+    </div>
     <div class="caption" id="goodCap"></div>
+    <div class="clyde-blurb" id="clydeBlurb">This seal is Clyde. He robbed an endangered salmon sanctuary.</div>
     <button class="big-btn green" id="btnNext">Next round</button>
   </div>
 </div>
@@ -225,15 +307,44 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
   </div>
 </div>
 
+
+<div class="overlay" id="ovAlbum" role="dialog" aria-modal="true" aria-label="Photo album">
+  <div class="card album-card">
+    <button class="close-x" id="btnAlbumClose" aria-label="Close">✕</button>
+    <h2 style="font-size:clamp(28px,6vw,48px)">Photo Album</h2>
+    <div class="sub" id="albumSub">Collection: 0 / 50</div>
+    <div class="album-tabs" id="albumTabs"></div>
+    <div id="albumBrowse">
+      <div class="album-grid" id="albumGrid"></div>
+    </div>
+    <div class="album-detail" id="albumDetail">
+      <div class="rarity-pill" id="detPill">COMMON</div>
+      <div class="pic-wrap">
+        <img class="photo" id="detPhoto" alt="">
+        <div class="speech-bubble" id="detNeilSpeech">My Traffic Cone!</div>
+      </div>
+      <div class="caption" id="detCap"></div>
+      <div class="clyde-blurb" id="detClydeBlurb">This seal is Clyde. He robbed an endangered salmon sanctuary.</div>
+      <div style="margin-top:12px"><button class="small-btn" id="btnDetBack">← Back to album</button></div>
+    </div>
+  </div>
+</div>
+
 <script src="assets/assets.js"></script>
 <script>
 (function(){
 "use strict";
-var VIDEO_EVERY=20, NEIL_CHANCE=0.2, KEY="sealOfApproval.v1";
+var VIDEO_EVERY=20, KEY="sealOfApproval.v1";
+var RARITY_ORDER=["common","uncommon","rare","legendary","mythic","secret","godly"];
+var RARITY_WEIGHTS={common:38,uncommon:26,rare:17,legendary:10,mythic:5.2,secret:3.0,godly:0.8};
+var RARITY_META={
+  common:{label:"COMMON"}, uncommon:{label:"UNCOMMON"}, rare:{label:"RARE"},
+  legendary:{label:"LEGENDARY"}, mythic:{label:"MYTHIC"}, secret:{label:"SECRET"}, godly:{label:"GODLY"}
+};
 var ASSETS=window.SEAL_ASSETS||{photos:[],videos:[]};
 var $=function(id){return document.getElementById(id)};
 
-var state={approved:0,neil:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false,videoWatches:0};
+var state={approved:0,neil:0,clyde:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false,videoWatches:0,found:[]};
 var migratedWatches=false;
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){for(var k in state) if(k in s) state[k]=s[k];
   if(!("videoWatches" in s)){state.videoWatches=(state.unlocked&&state.unlocked.length)?2:0;migratedWatches=true;}
@@ -280,7 +391,49 @@ function nextFromDeck(name,total,avoid){
   if(!d||!d.length){d=shuffle(Array.apply(null,Array(total)).map(function(_,i){return i;})); if(avoid!=null&&d.length>1&&d[d.length-1]===avoid){d.unshift(d.pop());} }
   var v=d.pop(); if(v>=total)v=rnd(total); state[name]=d; return v;
 }
-var lastPhoto=null;
+var lastPhotoId=null;
+var forceRarity=null, forceId=null;
+
+function photosByRarity(r){
+  return (ASSETS.photos||[]).filter(function(p){return p.rarity===r;});
+}
+function rollRarity(){
+  var r=Math.random()*100, acc=0, i, name;
+  for(i=0;i<RARITY_ORDER.length;i++){
+    name=RARITY_ORDER[i];
+    acc+=RARITY_WEIGHTS[name];
+    if(r<acc) return name;
+  }
+  return "common";
+}
+function pickPhoto(){
+  var ph=null, rarity, pool, choices;
+  if(forceId){
+    ph=(ASSETS.photos||[]).filter(function(p){return p.id===forceId;})[0]||null;
+    forceId=null;
+    if(ph){ lastPhotoId=ph.id; return ph; }
+  }
+  rarity=forceRarity||rollRarity();
+  forceRarity=null;
+  pool=photosByRarity(rarity);
+  if(!pool.length) pool=(ASSETS.photos||[]).slice();
+  choices=pool;
+  if(lastPhotoId && pool.length>1){
+    var filtered=pool.filter(function(p){return p.id!==lastPhotoId;});
+    if(filtered.length) choices=filtered;
+  }
+  ph=pick(choices);
+  if(ph) lastPhotoId=ph.id;
+  return ph;
+}
+function foundCount(){return (state.found||[]).length;}
+function isFound(id){return (state.found||[]).indexOf(id)>=0;}
+function markFound(id){
+  if(!state.found) state.found=[];
+  if(id && state.found.indexOf(id)<0){ state.found.push(id); return true; }
+  return false;
+}
+
 
 /* ---------- round generation ----------
    Only digits that look DIFFERENT when mirrored may be used in a flipped number: 2,3,4,5,6,7,9.
@@ -360,7 +513,10 @@ function updateStats(){
   $("stApproved").textContent=state.approved;
   var p=state.approved%VIDEO_EVERY; $("stProg").textContent=p+"/"+VIDEO_EVERY;
   $("stBar").style.width=(p/VIDEO_EVERY*100)+"%";
-  $("stNeil").textContent=state.neil;
+  var n=foundCount();
+  var sc=$("stCollect"); if(sc)sc.textContent=n+"/50";
+  var sb=$("stCollectBar"); if(sb)sb.style.width=(n/50*100)+"%";
+  var ba=$("btnAlbum"); if(ba)ba.textContent="📒 Album ("+n+"/50)";
   $("stLevel").textContent=level();
 }
 
@@ -392,45 +548,74 @@ $("btnSubmit").addEventListener("click",submit);
 $("btnNew").addEventListener("click",newRound);
 
 var pendingVideo=false;
-function confetti(){
+function confetti(rarity){
   var wrap=document.createElement("div"); wrap.className="confetti";
   var cols=["#ff7a6b","#ffd23f","#3ed6a0","#1795c9","#fff","#ff9ad5"];
-  for(var i=0;i<70;i++){var e=document.createElement("i");
+  var n=70;
+  if(rarity==="legendary"){ n=110; cols=["#ffd23f","#ffb703","#ff7a18","#fff","#ffe08a"]; }
+  else if(rarity==="mythic"){ n=140; cols=["#c44dff","#ff4de8","#9b4dff","#fff","#ffd23f"]; }
+  else if(rarity==="secret"){ n=170; cols=["#ffd23f","#111","#fff","#ff7a6b","#7fd6f0"]; }
+  else if(rarity==="godly"){ n=220; cols=["#ffd23f","#fff","#ff7a6b","#c77dff","#ffe08a","#ff9ad5"]; }
+  for(var i=0;i<n;i++){var e=document.createElement("i");
     e.style.cssText="--x:"+rnd(100)+"%;--c:"+pick(cols)+";--d:"+(2+Math.random()*2).toFixed(2)+"s;--dl:"+(Math.random()*0.8).toFixed(2)+"s;--r:"+(360+rnd(720))+"deg";
     wrap.appendChild(e);}
   document.body.appendChild(wrap); setTimeout(function(){wrap.remove();},4800);
+  if(rarity==="legendary"||rarity==="mythic"||rarity==="secret"||rarity==="godly") sparkles(rarity);
+}
+function sparkles(rarity){
+  var wrap=document.createElement("div"); wrap.className="sparkle";
+  var cols=rarity==="mythic"?["#c44dff","#fff","#ffd23f"]:rarity==="secret"?["#ffd23f","#fff"]:rarity==="godly"?["#ffd23f","#fff","#ff7a6b","#c77dff"]:["#ffd23f","#fff","#ffb703"];
+  var n=rarity==="godly"?36:rarity==="secret"?28:20;
+  for(var i=0;i<n;i++){
+    var e=document.createElement("i");
+    e.style.cssText="--x:"+rnd(100)+"%;--y:"+rnd(70)+"%;--c:"+pick(cols)+";--d:"+(0.8+Math.random()*1.4).toFixed(2)+"s;--dl:"+(Math.random()*0.6).toFixed(2)+"s";
+    wrap.appendChild(e);
+  }
+  document.body.appendChild(wrap); setTimeout(function(){wrap.remove();},2600);
 }
 function win(){
   state.approved++;
-  var isNeil=Math.random()<NEIL_CHANCE;   /* 20% chance of the rare Neil screen after each correct round */
-  if(isNeil) state.neil++;
   pendingVideo=(state.approved%VIDEO_EVERY===0)&&ASSETS.videos.length>0;
+  var ph=pickPhoto();
+  var isNew=ph?markFound(ph.id):false;
+  if(ph&&ph.id==="neil") state.neil=(state.neil||0)+1;
+  if(ph&&ph.id==="clyde") state.clyde=(state.clyde||0)+1;
   save(); updateStats();
-  confetti();
-  if(isNeil){ showNeil(); } else { showGood(); }
+  confetti(ph&&ph.rarity);
+  showReward(ph,isNew);
 }
-function showGood(){
-  var n=ASSETS.photos.length, ph=null;
-  if(n){var ix=nextFromDeck("photoDeck",n,lastPhoto); lastPhoto=ix; ph=ASSETS.photos[ix];}
+function setCallouts(which, neilEl, clydeEl){
+  if(neilEl){ if(which==="neil") neilEl.classList.add("show"); else neilEl.classList.remove("show"); }
+  if(clydeEl){ if(which==="clyde") clydeEl.classList.add("show"); else clydeEl.classList.remove("show"); }
+}
+function showReward(ph,isNew){
+  var card=$("goodCard");
+  card.className="card";
+  var rarity=(ph&&ph.rarity)||"common";
+  card.classList.add("r-"+rarity);
+  var meta=RARITY_META[rarity]||RARITY_META.common;
+  var pill=$("rarityPill");
+  pill.textContent=meta.label;
+  pill.className="rarity-pill rp-"+rarity;
+  var title="Good job!";
+  if(ph&&ph.id==="neil") title="You found NEIL THE SEAL!";
+  else if(ph&&ph.id==="clyde") title="You found CLYDE!";
+  else if(rarity==="godly") title="GODLY pull!!!";
+  else if(rarity==="secret") title="SECRET seal!";
+  else if(rarity==="mythic") title="MYTHIC find!";
+  else if(rarity==="legendary") title="LEGENDARY!";
+  $("goodTitle").firstChild.textContent=title+" ";
+  $("newBadge").style.display=isNew?"":"none";
   var img=$("goodPhoto");
+  setCallouts(ph&&ph.id, $("neilSpeech"), $("clydeBlurb"));
   if(ph){img.style.display="";img.src=ph.file;img.alt=ph.label;$("goodCap").textContent=ph.label;}
   else{img.style.display="none";$("goodCap").textContent="";}
   $("goodSub").textContent=pendingVideo?"That is "+VIDEO_EVERY+" approved rounds - a seal video is unlocked!":"Seal of approval earned! Rounds approved: "+state.approved;
   $("btnNext").textContent=pendingVideo?"Watch your seal video! 🎬":"Next round";
-  $("ovGood").classList.add("show"); sfx.good();
+  $("ovGood").classList.add("show");
+  if(rarity==="godly"||rarity==="secret") sfx.neil(); else sfx.good();
 }
-function showNeil(){
-  var cfg=ASSETS.neil||{};
-  var holder=$("neilPic"); holder.innerHTML="";
-  if(cfg.file){
-    var img=new Image(); img.className="photo"; img.alt="Neil the Seal, the elephant seal from Tasmania"; img.id="neilPhoto";
-    img.onerror=function(){ holder.innerHTML=""; holder.appendChild(neilCartoon()); };
-    img.src=cfg.file; holder.appendChild(img);
-  } else { holder.appendChild(neilCartoon()); }
-  $("neilCount").textContent="Neil sightings: "+state.neil+(pendingVideo?"  (and a seal video is coming up!)":"");
-  $("btnNeilNext").textContent=pendingVideo?"Awesome! Now watch your seal video 🎬":"Awesome!";
-  $("ovNeil").classList.add("show"); sfx.neil();
-}
+function showGood(){ /* kept for older test hooks */ var ph=pickPhoto(); var isNew=ph?markFound(ph.id):false; save(); updateStats(); showReward(ph,isNew); }
 function neilCartoon(){
   var d=document.createElement("div"); d.className="neil-ph"; d.id="neilCartoon";
   d.innerHTML='<svg viewBox="0 0 300 160" width="100%" role="img" aria-label="Cartoon of Neil the elephant seal">'+
@@ -576,9 +761,72 @@ $("btnVideos").addEventListener("click",function(){
 });
 $("btnListClose").addEventListener("click",function(){$("ovList").classList.remove("show");});
 
+
+var albumFilter="all";
+function openAlbum(filter){
+  if(filter) albumFilter=filter;
+  $("albumDetail").classList.remove("show");
+  $("albumBrowse").style.display="";
+  renderAlbum();
+  $("ovAlbum").classList.add("show");
+}
+function renderAlbum(){
+  var n=foundCount();
+  $("albumSub").textContent="Collection: "+n+" / 50";
+  var tabs=$("albumTabs"); tabs.innerHTML="";
+  var filters=["all"].concat(RARITY_ORDER);
+  filters.forEach(function(f){
+    var b=document.createElement("button");
+    var count=(f==="all")?50:photosByRarity(f).length;
+    var have=(f==="all")?n:photosByRarity(f).filter(function(p){return isFound(p.id);}).length;
+    b.textContent=(f==="all"?"ALL":(RARITY_META[f]||{}).label||f)+" "+have+"/"+count;
+    if(f===albumFilter) b.className="active";
+    b.addEventListener("click",function(){albumFilter=f;renderAlbum();});
+    tabs.appendChild(b);
+  });
+  var grid=$("albumGrid"); grid.innerHTML="";
+  var groups=albumFilter==="all"?RARITY_ORDER:[albumFilter];
+  groups.forEach(function(r){
+    var list=photosByRarity(r);
+    if(!list.length) return;
+    if(albumFilter==="all"){
+      var h=document.createElement("div"); h.className="rarity-head"; h.style.gridColumn="1 / -1";
+      var have=list.filter(function(p){return isFound(p.id);}).length;
+      h.textContent=(RARITY_META[r].label)+"  "+have+"/"+list.length;
+      grid.appendChild(h);
+    }
+    list.forEach(function(ph){
+      var found=isFound(ph.id);
+      var slot=document.createElement("div");
+      slot.className="slot r-"+ph.rarity+(found?"":" locked");
+      slot.setAttribute("data-id",ph.id);
+      if(found){
+        slot.innerHTML='<img src="'+ph.file+'" alt="'+ph.label+'"><div class="rarity-pill rp-'+ph.rarity+'" style="font-size:10px;padding:1px 8px;letter-spacing:1px;margin:5px 0 0">'+RARITY_META[ph.rarity].label+'</div><div class="name">'+ph.label+'</div>';
+        slot.addEventListener("click",function(){showAlbumDetail(ph);});
+      } else {
+        slot.innerHTML='<div class="sil">?</div><div class="rarity-pill rp-'+ph.rarity+'" style="font-size:10px;padding:1px 8px;letter-spacing:1px;margin:5px 0 0">'+RARITY_META[ph.rarity].label+'</div><div class="name">???</div>';
+      }
+      grid.appendChild(slot);
+    });
+  });
+}
+function showAlbumDetail(ph){
+  $("albumBrowse").style.display="none";
+  $("albumDetail").classList.add("show");
+  var pill=$("detPill");
+  pill.textContent=RARITY_META[ph.rarity].label;
+  pill.className="rarity-pill rp-"+ph.rarity;
+  var img=$("detPhoto"); img.src=ph.file; img.alt=ph.label;
+  $("detCap").textContent=ph.label;
+  setCallouts(ph.id, $("detNeilSpeech"), $("detClydeBlurb"));
+}
+$("btnAlbum").addEventListener("click",function(){openAlbum("all");});
+$("btnAlbumClose").addEventListener("click",function(){$("ovAlbum").classList.remove("show");});
+$("btnDetBack").addEventListener("click",function(){openAlbum();});
+
 function paintSound(){$("btnSound").textContent=state.muted?"🔇":"🔊";$("btnSound").setAttribute("aria-pressed",String(!state.muted));}
 $("btnSound").addEventListener("click",function(){state.muted=!state.muted;save();paintSound();if(!state.muted)sfx.pick();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("ovList").classList.contains("show"))$("ovList").classList.remove("show");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("ovAlbum").classList.contains("show"))$("ovAlbum").classList.remove("show"); if($("ovList").classList.contains("show"))$("ovList").classList.remove("show");}});
 
 (function(){var b=$("bubbles");for(var i=0;i<14;i++){var e=document.createElement("i");
   e.style.cssText="--s:"+(10+rnd(26))+"px;--x:"+rnd(100)+"%;--d:"+(9+rnd(10))+"s;--dl:-"+rnd(14)+"s";b.appendChild(e);}})();
@@ -588,7 +836,11 @@ window.SealGame={
   state:state,
   getRound:function(){return round;},
   flippedIndexes:function(){var a=[];round.items.forEach(function(it,i){if(it.flip!=="none")a.push(i);});return a;},
-  submit:submit, newRound:newRound,
+  submit:submit, newRound:newRound, win:win, showReward:showReward, pickPhoto:pickPhoto, rollRarity:rollRarity,
+  setForceRarity:function(r){forceRarity=r;},
+  setForceId:function(id){forceId=id;},
+  openAlbum:openAlbum, renderAlbum:renderAlbum, showAlbumDetail:showAlbumDetail,
+  RARITY_WEIGHTS:RARITY_WEIGHTS, RARITY_ORDER:RARITY_ORDER,
   playVideo:playVideo, closeVideo:closeVideo, nextVideoIndex:nextVideoIndex,
   isWatchSessionActive:function(){return watchSessionActive;},
   currentVideoIx:function(){return currentVideoIx;}

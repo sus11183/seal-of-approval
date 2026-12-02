@@ -1,17 +1,19 @@
 SEAL OF APPROVAL - CREDITS
 =========================
-All photos and videos come from Wikimedia Commons (https://commons.wikimedia.org) and are
-freely licensed. Photos were resized to 1000px wide; videos were trimmed and re-encoded.
+Most photos and all videos come from Wikimedia Commons (https://commons.wikimedia.org) and are
+freely licensed. The two Godly pictures (Neil and Clyde) were provided by Ender.
+Wikimedia photos were resized to 1000px wide; videos were trimmed and re-encoded.
 CC licenses: BY = credit the author; BY-SA = credit + share-alike. Public domain = no restrictions.
 License texts: https://creativecommons.org/licenses/
 
-NEIL THE SEAL
--------------
-The rare "You found NEIL THE SEAL!" screen shows a cartoon drawing, NOT a real photo. No freely
-licensed photo of Neil (the southern elephant seal in Tasmania) exists on Wikimedia Commons, Wikipedia
-or Wikidata; the news photos are copyrighted (e.g. Sam Volker Photography / AP). To use a real photo, get
-permission or a licensed image, save it as assets/neil.jpg, set  neil:{file:"assets/neil.jpg"}  in
-assets/assets.js, and add its credit here.
+GODLY PICTURES (provided by Ender)
+---------------------------------
+assets/neil.jpg — Neil the Seal (real photo, provided by Ender)
+  Neil is one of the two Godly album pictures. When he appears, the game shows the callout "My Traffic Cone"!
+
+assets/clyde.jpg — Clyde (real photo, provided by Ender)
+  Clyde is the other Godly album picture. When he appears, the game shows:
+  "This seal is Clyde. He robbed an endangered salmon sanctuary."
 
 PHOTOS
 ------
@@ -94,6 +96,120 @@ assets/photos/manatee-cow-calf.jpg — Manatee cow and calf swimming side by sid
 assets/photos/manatee-closeup.jpg — Close-up of a Manatee underwater (9255095429).jpg
   Author: evergladesnps | License: Public domain
   Source: https://commons.wikimedia.org/wiki/File:Close-up_of_a_Manatee_underwater_(9255095429).jpg
+
+NEW PHOTOS (added for the 50-picture rarity album)
+----------------------------------------------------
+assets/photos/ribbon-seal.jpg — Ribbon seal phoca fasciata.jpg
+  Author: Labunski Liz, U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Ribbon_seal_phoca_fasciata.jpg
+
+assets/photos/hawaiian-monk-seal.jpg — Hawaiian monk seal close-up (Neomonachus schauinslandi).jpg
+  Author: E bailey | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_close-up_%28Neomonachus_schauinslandi%29.jpg
+
+assets/photos/baikal-seal.jpg — Из жизни байкальской нерпы близ Ушканьих островов 01.jpg
+  Author: Nina Zhavoronkova | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:%D0%98%D0%B7_%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8_%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9_%D0%BD%D0%B5%D1%80%D0%BF%D1%8B_%D0%B1%D0%BB%D0%B8%D0%B7_%D0%A3%D1%88%D0%BA%D0%B0%D0%BD%D1%8C%D0%B8%D1%85_%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%BE%D0%B2_01.jpg
+
+assets/photos/leopard-seal.jpg — Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 05.jpg
+  Author: Godot13 | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Antarctic_Sound-2016-Brown_Bluff%E2%80%93Leopard_seal_%28Hydrurga_leptonyx%29_05.jpg
+
+assets/photos/hooded-seal.jpg — Cystophora cristata 264306103.jpg
+  Author: Michael Bakker Paiva | License: CC BY 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Cystophora_cristata_264306103.jpg
+
+assets/photos/mediterranean-monk-seal.jpg — Monachus monachus DSC 0057.jpg
+  Author: Marinko Babić | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Monachus_monachus_DSC_0057.jpg
+
+assets/photos/ross-seal.jpg — Ommatophoca rossii (Ross Seal), off Wilkes Land, Antarctica 1.jpg
+  Author: Benjamin Viola | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Ommatophoca_rossii_%28Ross_Seal%29%2C_off_Wilkes_Land%2C_Antarctica_1.jpg
+
+assets/photos/hawaiian-monk-seal-pup.jpg — Hawaiian monk seal pup on Midway (52353101130).jpg
+  Author: USFWS Pacific | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_pup_on_Midway_%2852353101130%29.jpg
+
+assets/photos/weddell-seal.jpg — Mikkelsen Harbour-2016-Trinity Island (D'Hainaut Island)–Weddell seal (Leptonychotes weddellii) 03.jpg
+  Author: Godot13 | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Mikkelsen_Harbour-2016-Trinity_Island_%28D%27Hainaut_Island%29%E2%80%93Weddell_seal_%28Leptonychotes_weddellii%29_03.jpg
+
+assets/photos/crabeater-seal.jpg — Lobodon carcinophagus on sea ice.jpg
+  Author: François Guerraz | License: CC BY-SA 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Lobodon_carcinophagus_on_sea_ice.jpg
+
+assets/photos/caspian-seal.jpg — Pusa caspica.jpg
+  Author: Леонид Ишков | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Pusa_caspica.jpg
+
+assets/photos/ringed-seal.jpg — Pusa hispida hispida NOAA 3.jpg
+  Author: Michael Cameron (NOAA) | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Pusa_hispida_hispida_NOAA_3.jpg
+
+assets/photos/spotted-seals.jpg — Spotted seal mother and pup in the Bering Sea.jpg
+  Author: NOAA Fisheries | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Spotted_seal_mother_and_pup_in_the_Bering_Sea.jpg
+
+assets/photos/bearded-seal.jpg — Bearded Seal Erignathus barbatus.jpg
+  Author: U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Bearded_Seal_Erignathus_barbatus.jpg
+
+assets/photos/steller-sea-lion.jpg — Steller sea lions (Eumetopias jubatus monteriensis) females with male Tofino.jpg
+  Author: Charles J. Sharp | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Steller_sea_lions_%28Eumetopias_jubatus_monteriensis%29_females_with_male_Tofino.jpg
+
+assets/photos/southern-elephant-seal.jpg — Mirounga leonina big male.jpg
+  Author: B.navez | License: CC BY-SA 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Mirounga_leonina_big_male.jpg
+
+assets/photos/northern-elephant-seal-bull.jpg — Northern elephant seal bulls fighting.jpg
+  Author: Mike Baird | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Northern_elephant_seal_bulls_fighting.jpg
+
+assets/photos/harp-seal.jpg — Harp seal pointing upwards.jpg
+  Author: Lysogeny | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Harp_seal_pointing_upwards.jpg
+
+assets/photos/california-sea-lion.jpg — California sea lion in La Jolla (70568).jpg
+  Author: Rhododendrites | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_%2870568%29.jpg
+
+assets/photos/new-zealand-sea-lion.jpg — New Zealand sea lion.jpg
+  Author: Bernard Gagnon | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:New_Zealand_sea_lion.jpg
+
+assets/photos/south-american-sea-lion.jpg — Otarie à crinière (Otaria flavescens).jpg
+  Author: Gzen92 | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Otarie_%C3%A0_crini%C3%A8re_%28Otaria_flavescens%29.jpg
+
+assets/photos/antarctic-fur-seal.jpg — Antarctic Fur Seal pup stretching (5723960426).jpg
+  Author: Liam Quinn from Canada | License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Antarctic_Fur_Seal_pup_stretching_(5723960426).jpg
+
+assets/photos/dugong.jpg — Dugong Marsa Alam.jpg
+  Author: Julien Willem | License: CC BY-SA 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Dugong_Marsa_Alam.jpg
+
+assets/photos/manatee-underwater.jpg — Florida Manatee FWS 23.jpg
+  Author: Keith Ramos / USFWS | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Florida_Manatee_FWS_23.jpg
+
+assets/photos/grey-seal-male.jpg — Grey seal male.jpg
+  Author: kitmasterbloke | License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Grey_seal_male.jpg
+
+assets/photos/harbor-seal-swimming.jpg — Harbor seal (Phoca vitulina) at Magdalen fjord, Svalbard (2).jpg
+  Author: AWeith | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Harbor_seal_%28Phoca_vitulina%29_at_Magdalen_fjord%2C_Svalbard_%282%29.jpg
+
+assets/photos/cape-fur-seal-bull.jpg — 129 Cape fur seal bull walking at Pelican point Photo by Giles Laurent.jpg
+  Author: Giles Laurent | License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:129_Cape_fur_seal_bull_walking_at_Pelican_point_Photo_by_Giles_Laurent.jpg
+
+assets/photos/walrus-bull.jpg — Pacific walrus bull animal hauled out.jpg
+  Author: Joel Garlich-Miller, U.S. Fish and Wildlife Service | License: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Pacific_walrus_bull_animal_hauled_out.jpg
 
 VIDEOS
 ------
