@@ -33,7 +33,7 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(26px,5vw,42px);color:#fff;text-shadow:0 3px 0 var(--deep),0 6px 12px #0006;letter-spacing:1px;line-height:1}
 h1 small{display:block;font-size:.42em;color:var(--foam);text-shadow:0 2px 0 var(--deep);margin-top:6px;letter-spacing:0}
 .title-wrap{flex:1;min-width:220px}
-.tools{display:flex;gap:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .icon-btn{border:none;border-radius:14px;padding:8px 12px;font:inherit;font-size:16px;cursor:pointer;background:#fffd;color:var(--deep);box-shadow:0 3px 0 #0b5d8f66}
 .icon-btn:active{transform:translateY(2px);box-shadow:none}
 
@@ -197,6 +197,21 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
 .sparkle i{position:absolute;width:10px;height:10px;left:var(--x);top:var(--y);background:var(--c);clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%);animation:twinkle var(--d) ease-in-out forwards;animation-delay:var(--dl)}
 @keyframes twinkle{0%{transform:scale(0) rotate(0);opacity:0}30%{transform:scale(1.4) rotate(40deg);opacity:1}100%{transform:scale(0) rotate(180deg);opacity:0}}
 
+
+/* ---- Neilboard + Facts about Neil ---- */
+.neilboard-card{max-width:min(560px,96vw)}
+.neilboard-img{display:block;width:100%;height:auto;max-height:min(78vh,860px);object-fit:contain;border-radius:18px;margin:8px auto 0;background:#d7e8f5;box-shadow:0 6px 18px #0006;border:6px solid #fff}
+.facts-card{max-width:min(820px,96vw);max-height:92vh;overflow:auto;text-align:center}
+.facts-card h2{font-size:clamp(28px,6vw,48px)}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 4px;text-align:left}
+.fact-card{background:#fff;border-radius:20px;padding:12px 14px 14px;box-shadow:0 4px 0 #0b5d8f44;border:3px solid #d5e6ef}
+.fact-card.featured{grid-column:1 / -1;text-align:center;background:linear-gradient(#fff6c8,#ffe8a8);border-color:#ffd23f;box-shadow:0 4px 0 #c28a00,0 0 18px #ffd23f88}
+.fact-card .emoji{font-size:28px;line-height:1}
+.fact-card h3{margin:4px 0 6px;font-size:20px;color:var(--deep)}
+.fact-card p{margin:0;font-size:16px;line-height:1.35;color:#1a3d55}
+.fact-card.featured img{display:block;width:min(100%,360px);max-height:42vh;object-fit:contain;margin:8px auto 10px;border-radius:18px;border:6px solid #fff;box-shadow:0 6px 16px #0005;background:#bde}
+.iconic-caption{font-size:clamp(22px,4vw,32px);font-weight:bold;color:var(--deep);margin:0}
+
 </style>
 </head>
 <body>
@@ -226,6 +241,8 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
     </div>
     <div class="tools">
       <button class="icon-btn" id="btnAlbum" title="Open your photo album">📒 Album (0/50)</button>
+      <button class="icon-btn" id="btnNeilboard" title="Open the Neilboard">🦭 Neilboard</button>
+      <button class="icon-btn" id="btnNeilFacts" title="Facts about Neil the Seal">📘 Facts about Neil</button>
       <button class="icon-btn" id="btnVideos" title="Watch your unlocked seal videos">🎬 Videos</button>
       <button class="icon-btn" id="btnSound" title="Sound on/off" aria-pressed="true">🔊</button>
     </div>
@@ -326,6 +343,39 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
       <div class="caption" id="detCap"></div>
       <div class="clyde-blurb" id="detClydeBlurb">This seal is Clyde. He robbed an endangered salmon sanctuary.</div>
       <div style="margin-top:12px"><button class="small-btn" id="btnDetBack">← Back to album</button></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay" id="ovNeilboard" role="dialog" aria-modal="true" aria-label="Neilboard">
+  <div class="card neilboard-card" id="neilboardCard">
+    <button class="close-x" id="btnNeilboardClose" aria-label="Close">✕</button>
+    <h2>Neilboard</h2>
+    <img class="neilboard-img" id="neilboardImg" src="assets/neilboard.jpg" alt="On a scale of Neil the Seal, how are you feeling today?">
+  </div>
+</div>
+
+<div class="overlay" id="ovNeilFacts" role="dialog" aria-modal="true" aria-label="Facts about Neil">
+  <div class="card facts-card" id="neilFactsCard">
+    <button class="close-x" id="btnNeilFactsClose" aria-label="Close">✕</button>
+    <h2>Facts about Neil</h2>
+    <div class="sub">Real facts about Neil the Seal, the famous southern elephant seal from Tasmania!</div>
+    <div class="facts-grid" id="neilFactsGrid">
+      <div class="fact-card featured" id="iconicNeilCard">
+        <div class="emoji">👑</div>
+        <img id="iconicNeilPhoto" src="assets/neil.jpg" alt="Neil the Seal holding a traffic cone">
+        <div class="iconic-caption" id="iconicNeilCaption">The Iconic Neil</div>
+      </div>
+      <div class="fact-card"><div class="emoji">🦭</div><h3>A southern elephant seal</h3><p>Neil is a southern elephant seal. That is the biggest kind of seal in the whole world!</p></div>
+      <div class="fact-card"><div class="emoji">🇦🇺</div><h3>Born in Tasmania</h3><p>He was born on the Tasman Peninsula in Tasmania, Australia, in October 2020.</p></div>
+      <div class="fact-card"><div class="emoji">🏠</div><h3>He comes home to rest</h3><p>Southern elephant seals like to return to the place they were born. That’s why Neil comes back to Tasmania!</p></div>
+      <div class="fact-card"><div class="emoji">😴</div><h3>Twice-a-year visits</h3><p>About twice a year, Neil comes ashore to rest — a “haul-out.” He also sheds his old fur (a moult) and needs lots of quiet rest.</p></div>
+      <div class="fact-card"><div class="emoji">🌊</div><h3>A long-distance swimmer</h3><p>When he’s not on land, Neil swims and hunts in the ocean. Southern elephant seals can travel thousands of kilometres!</p></div>
+      <div class="fact-card"><div class="emoji">🚗</div><h3>A famous visitor</h3><p>Neil is famous for flopping onto roads, blocking cars, hanging out near houses and on streets, and playing with traffic cones.</p></div>
+      <div class="fact-card"><div class="emoji">🚧</div><h3>Why the traffic cones?</h3><p>Young male elephant seals practice play-fighting. There usually aren’t other elephant seals nearby, so Neil practices with cones, bollards, and other objects!</p></div>
+      <div class="fact-card"><div class="emoji">⚖️</div><h3>He’s enormous</h3><p>Neil weighs around 1,000 kilograms — about as much as a small car! He may grow even bigger as he gets older.</p></div>
+      <div class="fact-card"><div class="emoji">📏</div><h3>Give Neil space</h3><p>Neil is a wild animal. If you ever see him, stay at least 20 metres away (about six Neils!) so you both stay safe.</p></div>
     </div>
   </div>
 </div>
@@ -826,7 +876,29 @@ $("btnDetBack").addEventListener("click",function(){openAlbum();});
 
 function paintSound(){$("btnSound").textContent=state.muted?"🔇":"🔊";$("btnSound").setAttribute("aria-pressed",String(!state.muted));}
 $("btnSound").addEventListener("click",function(){state.muted=!state.muted;save();paintSound();if(!state.muted)sfx.pick();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("ovAlbum").classList.contains("show"))$("ovAlbum").classList.remove("show"); if($("ovList").classList.contains("show"))$("ovList").classList.remove("show");}});
+
+function openNeilboard(){
+  $("ovAlbum").classList.remove("show");
+  $("ovNeilFacts").classList.remove("show");
+  $("ovNeilboard").classList.add("show");
+  if(!state.muted) sfx.pick();
+}
+function closeNeilboard(){ $("ovNeilboard").classList.remove("show"); }
+function openNeilFacts(){
+  $("ovAlbum").classList.remove("show");
+  $("ovNeilboard").classList.remove("show");
+  $("ovNeilFacts").classList.add("show");
+  if(!state.muted) sfx.pick();
+}
+function closeNeilFacts(){ $("ovNeilFacts").classList.remove("show"); }
+$("btnNeilboard").addEventListener("click",openNeilboard);
+$("btnNeilboardClose").addEventListener("click",closeNeilboard);
+$("ovNeilboard").addEventListener("click",function(e){ if(e.target===$("ovNeilboard")) closeNeilboard(); });
+$("btnNeilFacts").addEventListener("click",openNeilFacts);
+$("btnNeilFactsClose").addEventListener("click",closeNeilFacts);
+$("ovNeilFacts").addEventListener("click",function(e){ if(e.target===$("ovNeilFacts")) closeNeilFacts(); });
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("ovNeilboard").classList.contains("show"))closeNeilboard(); if($("ovNeilFacts").classList.contains("show"))closeNeilFacts(); if($("ovAlbum").classList.contains("show"))$("ovAlbum").classList.remove("show"); if($("ovList").classList.contains("show"))$("ovList").classList.remove("show");}});
 
 (function(){var b=$("bubbles");for(var i=0;i<14;i++){var e=document.createElement("i");
   e.style.cssText="--s:"+(10+rnd(26))+"px;--x:"+rnd(100)+"%;--d:"+(9+rnd(10))+"s;--dl:-"+rnd(14)+"s";b.appendChild(e);}})();
@@ -843,7 +915,9 @@ window.SealGame={
   RARITY_WEIGHTS:RARITY_WEIGHTS, RARITY_ORDER:RARITY_ORDER,
   playVideo:playVideo, closeVideo:closeVideo, nextVideoIndex:nextVideoIndex,
   isWatchSessionActive:function(){return watchSessionActive;},
-  currentVideoIx:function(){return currentVideoIx;}
+  currentVideoIx:function(){return currentVideoIx;},
+  openNeilboard:openNeilboard, closeNeilboard:closeNeilboard,
+  openNeilFacts:openNeilFacts, closeNeilFacts:closeNeilFacts
 };
 
 paintSound(); paintWatches(); newRound();

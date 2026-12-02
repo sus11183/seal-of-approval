@@ -15,6 +15,18 @@ assets/clyde.jpg — Clyde (real photo, provided by Ender)
   Clyde is the other Godly album picture. When he appears, the game shows:
   "This seal is Clyde. He robbed an endangered salmon sanctuary."
 
+
+NEILBOARD AND FACTS ABOUT NEIL
+------------------------------
+assets/neilboard.jpg — "On a scale of Neil the Seal, how are you feeling today?" picture
+  Shared by Ender for the Neilboard button. The picture is credited on the image to @canmorecounselling.
+  A dark screenshot edge was trimmed; the 1–9 grid and title were kept in full.
+
+The "Facts about Neil" screen uses Ender's real photo of Neil (assets/neil.jpg) as "The Iconic Neil,"
+and kid-friendly facts checked against news and science sources, including:
+  The Conversation (Jane Younger / July 2026), Scientific American, ABC News (Australia),
+  City of Clarence (Tasmania), and Tasmania's Department of Natural Resources and Environment.
+
 PHOTOS
 ------
 assets/photos/harbor-seal-pup.jpg — Harbor Seal pup.jpg
