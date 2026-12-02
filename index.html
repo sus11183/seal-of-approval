@@ -106,7 +106,13 @@ h1 small{display:block;font-size:.42em;color:var(--foam);text-shadow:0 2px 0 var
 .rare{display:inline-block;background:linear-gradient(90deg,#ff7a6b,#ffd23f,#3ed6a0,#1795c9);color:#fff;font-weight:bold;padding:3px 14px;border-radius:20px;margin-bottom:8px;text-shadow:0 2px 0 #0004;letter-spacing:2px}
 .neil-ph{width:min(100%,520px);margin:0 auto;border-radius:20px;border:6px solid #fff;background:#cfeefa;padding:6px;box-shadow:0 6px 18px #0006}
 .neil-note{font-size:14px;color:#7a4b00;margin-top:2px}
-video{max-width:100%;max-height:56vh;border-radius:18px;border:6px solid #fff;background:#000;box-shadow:0 6px 18px #0006}
+video{max-width:100%;max-height:56vh;border-radius:18px;border:6px solid #fff;background:#000;box-shadow:0 6px 18px #0006;display:block;margin:0 auto}
+.video-wrap{position:relative;display:inline-block;max-width:100%;width:100%}
+.video-lock{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#052f4eef;border-radius:18px;padding:22px;color:#fff;font-size:clamp(20px,4vw,28px);font-weight:bold;text-align:center;z-index:2;line-height:1.35;border:6px solid #fff;box-sizing:border-box}
+.video-lock.show{display:flex}
+.video-lock .lock-sub{display:block;font-size:.72em;font-weight:normal;margin-top:10px;color:#e9fbff}
+.watches{display:inline-block;background:#fff6c8;border:3px solid var(--sun);border-radius:20px;padding:4px 14px;font-size:18px;font-weight:bold;color:var(--deep);margin:4px 0 10px}
+.vlist .small-btn.current{background:var(--mint);color:#06402c;box-shadow:0 3px 0 #1f8f68}
 .close-x{position:absolute;top:10px;right:14px;border:none;background:var(--coral);color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;font-family:sans-serif;box-shadow:0 3px 0 #b8473a}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;left:var(--x);background:var(--c);animation:fall var(--d) linear forwards;animation-delay:var(--dl);border-radius:3px}
@@ -191,10 +197,21 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
 <div class="overlay" id="ovVideo" role="dialog" aria-modal="true" aria-label="Seal video">
   <div class="card">
     <button class="close-x" id="btnVideoClose" aria-label="Close">✕</button>
-    <h2 style="font-size:clamp(28px,6vw,48px)">Seal video unlocked!</h2>
+    <h2 id="videoTitle" style="font-size:clamp(28px,6vw,48px)">Seal video unlocked!</h2>
     <div class="caption" id="videoCap"></div>
-    <video id="video" playsinline controls preload="auto"></video>
-    <div style="margin-top:12px"><button class="big-btn green" id="btnVideoDone">Back to the game</button></div>
+    <div class="watches" id="videoWatches">Watches left: 0</div>
+    <div class="video-wrap">
+      <video id="video" playsinline controls preload="auto"></video>
+      <div class="video-lock" id="videoLock" role="status" aria-live="polite">
+        <div><span id="lockMsg">You need to get another video to watch this!</span><span class="lock-sub" id="lockSub">(Win 20 more rounds to unlock another video.)</span></div>
+      </div>
+    </div>
+    <div class="sub" id="switchLabel" style="display:none">Or pick another unlocked video:</div>
+    <div class="vlist" id="videoSwitch"></div>
+    <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+      <button class="small-btn" id="btnReplay">▶ Replay</button>
+      <button class="big-btn green" id="btnVideoDone">Back to the game</button>
+    </div>
   </div>
 </div>
 
@@ -202,6 +219,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
   <div class="card">
     <button class="close-x" id="btnListClose" aria-label="Close">✕</button>
     <h2 style="font-size:clamp(28px,6vw,46px)">My seal videos</h2>
+    <div class="watches" id="listWatches">Watches left: 0</div>
     <div class="sub" id="listSub"></div>
     <div class="vlist" id="vlist"></div>
   </div>
@@ -215,9 +233,13 @@ var VIDEO_EVERY=20, NEIL_CHANCE=0.2, KEY="sealOfApproval.v1";
 var ASSETS=window.SEAL_ASSETS||{photos:[],videos:[]};
 var $=function(id){return document.getElementById(id)};
 
-var state={approved:0,neil:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false};
-try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){for(var k in state) if(k in s) state[k]=s[k];}}catch(e){}
+var state={approved:0,neil:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false,videoWatches:0};
+var migratedWatches=false;
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){for(var k in state) if(k in s) state[k]=s[k];
+  if(!("videoWatches" in s)){state.videoWatches=(state.unlocked&&state.unlocked.length)?2:0;migratedWatches=true;}
+}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+if(migratedWatches)save();
 
 /* ---------- sound (WebAudio) ---------- */
 var AC=null;
@@ -430,24 +452,108 @@ function afterReward(){
 function nextVideoIndex(){
   var ix=nextFromDeck("videoDeck",ASSETS.videos.length,null);
   if(state.unlocked.indexOf(ix)<0) state.unlocked.push(ix);
-  state.videosSeen++; save(); return ix;
+  state.videosSeen++;
+  state.videoWatches+=2;
+  save(); paintWatches();
+  return ix;
 }
 $("btnNext").addEventListener("click",afterReward);
 $("btnNeilNext").addEventListener("click",afterReward);
 
 var afterVideoNewRound=false;
+var watchSessionActive=false;
+var currentVideoIx=null;
+
+function roundsUntilNextVideo(){
+  var rem=VIDEO_EVERY-(state.approved%VIDEO_EVERY);
+  return rem===0?VIDEO_EVERY:rem;
+}
+function paintWatches(){
+  var t="Watches left: "+state.videoWatches;
+  var a=$("videoWatches"); if(a)a.textContent=t;
+  var b=$("listWatches"); if(b)b.textContent=t;
+}
+function showVideoLock(on){
+  var lock=$("videoLock"); if(!lock)return;
+  if(on){
+    var left=roundsUntilNextVideo();
+    $("lockMsg").textContent="You need to get another video to watch this!";
+    $("lockSub").textContent="(Win "+left+" more round"+(left===1?"":"s")+" to unlock another video.)";
+    lock.classList.add("show");
+  } else lock.classList.remove("show");
+}
+function fillVideoSwitch(){
+  var box=$("videoSwitch"); if(!box)return;
+  box.innerHTML="";
+  var label=$("switchLabel");
+  if(state.unlocked.length<=1){ if(label)label.style.display="none"; return; }
+  if(label){label.style.display=""; label.textContent="Or pick another unlocked video:";}
+  state.unlocked.forEach(function(ix){
+    if(!ASSETS.videos[ix])return;
+    var b=document.createElement("button");
+    b.className="small-btn"+(ix===currentVideoIx?" current":"");
+    b.textContent=(ix===currentVideoIx?"▶ ":"")+ASSETS.videos[ix].label;
+    b.addEventListener("click",function(){
+      if(ix===currentVideoIx && watchSessionActive) return;
+      playVideo(ix,false);
+    });
+    box.appendChild(b);
+  });
+}
 function playVideo(ix,fromUnlock){
-  var v=ASSETS.videos[ix]; if(!v){newRound();return;}
-  afterVideoNewRound=!!fromUnlock;
-  var el=$("video"); el.pause(); el.removeAttribute("src"); el.src=v.file; el.load();
+  var v=ASSETS.videos[ix]; if(!v){if(fromUnlock)newRound();return;}
+  afterVideoNewRound=afterVideoNewRound||!!fromUnlock;
+  currentVideoIx=ix;
+  var title=$("videoTitle"); if(title)title.textContent=fromUnlock?"Seal video unlocked!":"Watch a seal video!";
   $("videoCap").textContent=v.label;
-  $("ovList").classList.remove("show"); $("ovVideo").classList.add("show"); sfx.video();
+  paintWatches();
+  fillVideoSwitch();
+  $("ovList").classList.remove("show");
+  $("ovVideo").classList.add("show");
+  if(state.videoWatches<=0){
+    $("video").pause();
+    showVideoLock(true);
+    return;
+  }
+  showVideoLock(false);
+  sfx.video();
+  var el=$("video");
+  watchSessionActive=false;
+  el.pause();
+  el.removeAttribute("src");
+  el.src=v.file;
+  el.load();
   var p=el.play(); if(p&&p.catch)p.catch(function(){});
 }
 function closeVideo(){
-  var el=$("video"); el.pause(); $("ovVideo").classList.remove("show");
+  var el=$("video"); el.pause(); $("ovVideo").classList.remove("show"); showVideoLock(false);
   if(afterVideoNewRound){afterVideoNewRound=false;newRound();}
 }
+$("video").addEventListener("play",function(){
+  if(watchSessionActive) return;
+  if(state.videoWatches<=0){
+    $("video").pause();
+    showVideoLock(true);
+    paintWatches();
+    return;
+  }
+  state.videoWatches--;
+  save();
+  watchSessionActive=true;
+  showVideoLock(false);
+  paintWatches();
+});
+$("video").addEventListener("ended",function(){ watchSessionActive=false; });
+$("btnReplay").addEventListener("click",function(){
+  if(currentVideoIx==null)return;
+  var el=$("video");
+  if(watchSessionActive && el.getAttribute("src")){
+    try{el.currentTime=0;}catch(e){}
+    var p=el.play(); if(p&&p.catch)p.catch(function(){});
+    return;
+  }
+  playVideo(currentVideoIx,false);
+});
 $("btnVideoClose").addEventListener("click",closeVideo);
 $("btnVideoDone").addEventListener("click",closeVideo);
 $("btnVideos").addEventListener("click",function(){
@@ -457,8 +563,15 @@ $("btnVideos").addEventListener("click",function(){
     var b=document.createElement("button"); b.className="small-btn"; b.textContent="▶ "+ASSETS.videos[ix].label;
     b.addEventListener("click",function(){playVideo(ix,false);}); l.appendChild(b);
   });
-  var left=VIDEO_EVERY-(state.approved%VIDEO_EVERY);
-  $("listSub").textContent=state.unlocked.length?("Tap one to watch again. Next new video in "+left+" more approved round"+(left===1?"":"s")+"!"):("No videos yet! Get "+left+" more approved round"+(left===1?"":"s")+" to unlock your first one.");
+  paintWatches();
+  var left=roundsUntilNextVideo();
+  if(!state.unlocked.length){
+    $("listSub").textContent="No videos yet! Get "+left+" more approved round"+(left===1?"":"s")+" to unlock your first one.";
+  } else if(state.videoWatches<=0){
+    $("listSub").textContent="You need to get another video to watch this! (Win "+left+" more round"+(left===1?"":"s")+" to unlock another video.)";
+  } else {
+    $("listSub").textContent="Tap one to watch — you can split your watches across any unlocked video! Next new video in "+left+" more approved round"+(left===1?"":"s")+".";
+  }
   $("ovList").classList.add("show");
 });
 $("btnListClose").addEventListener("click",function(){$("ovList").classList.remove("show");});
@@ -475,10 +588,13 @@ window.SealGame={
   state:state,
   getRound:function(){return round;},
   flippedIndexes:function(){var a=[];round.items.forEach(function(it,i){if(it.flip!=="none")a.push(i);});return a;},
-  submit:submit, newRound:newRound
+  submit:submit, newRound:newRound,
+  playVideo:playVideo, closeVideo:closeVideo, nextVideoIndex:nextVideoIndex,
+  isWatchSessionActive:function(){return watchSessionActive;},
+  currentVideoIx:function(){return currentVideoIx;}
 };
 
-paintSound(); newRound();
+paintSound(); paintWatches(); newRound();
 })();
 </script>
 </body>
