@@ -134,6 +134,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
 @keyframes glowpulse{50%{filter:brightness(1.15)}}
 @keyframes godlyshift{to{background-position:200% 0}}
 .new-badge{display:inline-block;background:#ff4d6d;color:#fff;font-weight:bold;font-size:13px;padding:3px 10px;border-radius:12px;margin-left:6px;letter-spacing:1px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.dup-badge{display:inline-block;background:#2a7aa8;color:#fff;font-weight:bold;font-size:13px;padding:3px 10px;border-radius:12px;margin-left:6px;letter-spacing:1px}
 
 .card.r-uncommon{box-shadow:0 12px 0 #1f8f68,0 20px 40px #0008,0 0 30px #3ed6a088}
 .card.r-rare{box-shadow:0 12px 0 #163e86,0 20px 40px #0008,0 0 36px #2b6de0aa}
@@ -270,7 +271,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:20px;text-shadow:0
 <div class="overlay" id="ovGood" role="dialog" aria-modal="true" aria-label="Good job">
   <div class="card" id="goodCard">
     <div class="rarity-pill rp-common" id="rarityPill">COMMON</div>
-    <h2 id="goodTitle">Good job! <span class="new-badge" id="newBadge" style="display:none">NEW!</span></h2>
+    <h2 id="goodTitle">Good job! <span class="new-badge" id="newBadge" style="display:none">NEW!</span><span class="dup-badge" id="dupBadge" style="display:none"></span></h2>
     <div class="sub" id="goodSub">Seal of Approval!</div>
     <div class="pic-wrap" id="goodPicWrap">
       <img class="photo" id="goodPhoto" alt="">
@@ -394,7 +395,7 @@ var RARITY_META={
 var ASSETS=window.SEAL_ASSETS||{photos:[],videos:[]};
 var $=function(id){return document.getElementById(id)};
 
-var state={approved:0,neil:0,clyde:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false,videoWatches:0,found:[]};
+var state={approved:0,neil:0,clyde:0,videosSeen:0,photoDeck:[],videoDeck:[],unlocked:[],muted:false,videoWatches:0,found:[],pulls:{}};
 var migratedWatches=false;
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){for(var k in state) if(k in s) state[k]=s[k];
   if(!("videoWatches" in s)){state.videoWatches=(state.unlocked&&state.unlocked.length)?2:0;migratedWatches=true;}
@@ -457,7 +458,7 @@ function rollRarity(){
   return "common";
 }
 function pickPhoto(){
-  var ph=null, rarity, pool, choices;
+  var ph=null, rarity, pool;
   if(forceId){
     ph=(ASSETS.photos||[]).filter(function(p){return p.id===forceId;})[0]||null;
     forceId=null;
@@ -467,12 +468,7 @@ function pickPhoto(){
   forceRarity=null;
   pool=photosByRarity(rarity);
   if(!pool.length) pool=(ASSETS.photos||[]).slice();
-  choices=pool;
-  if(lastPhotoId && pool.length>1){
-    var filtered=pool.filter(function(p){return p.id!==lastPhotoId;});
-    if(filtered.length) choices=filtered;
-  }
-  ph=pick(choices);
+  ph=pick(pool); /* purely random in the rolled tier — duplicates are allowed, even the same picture again */
   if(ph) lastPhotoId=ph.id;
   return ph;
 }
@@ -627,18 +623,24 @@ function win(){
   state.approved++;
   pendingVideo=(state.approved%VIDEO_EVERY===0)&&ASSETS.videos.length>0;
   var ph=pickPhoto();
-  var isNew=ph?markFound(ph.id):false;
+  var isNew=false, times=0;
+  if(ph){
+    if(!state.pulls||typeof state.pulls!=="object") state.pulls={};
+    state.pulls[ph.id]=(state.pulls[ph.id]||0)+1;
+    times=state.pulls[ph.id];
+    isNew=markFound(ph.id);
+  }
   if(ph&&ph.id==="neil") state.neil=(state.neil||0)+1;
   if(ph&&ph.id==="clyde") state.clyde=(state.clyde||0)+1;
   save(); updateStats();
   confetti(ph&&ph.rarity);
-  showReward(ph,isNew);
+  showReward(ph,isNew,times);
 }
 function setCallouts(which, neilEl, clydeEl){
   if(neilEl){ if(which==="neil") neilEl.classList.add("show"); else neilEl.classList.remove("show"); }
   if(clydeEl){ if(which==="clyde") clydeEl.classList.add("show"); else clydeEl.classList.remove("show"); }
 }
-function showReward(ph,isNew){
+function showReward(ph,isNew,times){
   var card=$("goodCard");
   card.className="card";
   var rarity=(ph&&ph.rarity)||"common";
@@ -656,6 +658,11 @@ function showReward(ph,isNew){
   else if(rarity==="legendary") title="LEGENDARY!";
   $("goodTitle").firstChild.textContent=title+" ";
   $("newBadge").style.display=isNew?"":"none";
+  var db=$("dupBadge");
+  if(db){
+    if(!isNew && times>1){ db.textContent="Found ×"+times; db.style.display=""; }
+    else { db.style.display="none"; db.textContent=""; }
+  }
   var img=$("goodPhoto");
   setCallouts(ph&&ph.id, $("neilSpeech"), $("clydeBlurb"));
   if(ph){img.style.display="";img.src=ph.file;img.alt=ph.label;$("goodCap").textContent=ph.label;}
@@ -665,7 +672,7 @@ function showReward(ph,isNew){
   $("ovGood").classList.add("show");
   if(rarity==="godly"||rarity==="secret") sfx.neil(); else sfx.good();
 }
-function showGood(){ /* kept for older test hooks */ var ph=pickPhoto(); var isNew=ph?markFound(ph.id):false; save(); updateStats(); showReward(ph,isNew); }
+function showGood(){ /* kept for older test hooks */ var ph=pickPhoto(); var isNew=false, times=0; if(ph){ if(!state.pulls||typeof state.pulls!=="object") state.pulls={}; state.pulls[ph.id]=(state.pulls[ph.id]||0)+1; times=state.pulls[ph.id]; isNew=markFound(ph.id);} save(); updateStats(); showReward(ph,isNew,times); }
 function neilCartoon(){
   var d=document.createElement("div"); d.className="neil-ph"; d.id="neilCartoon";
   d.innerHTML='<svg viewBox="0 0 300 160" width="100%" role="img" aria-label="Cartoon of Neil the elephant seal">'+
